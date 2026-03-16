@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Gemini CLI Session</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #333; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 5px; }
+    .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+    .stats { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 25px; font-size: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .stat-item b { color: #6b7280; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .stat-value { font-size: 16px; font-weight: 700; color: #111827; }
+
+    .message { margin-bottom: 25px; padding: 15px; border-radius: 8px; border: 1px solid #eee; position: relative; }
+    .role { font-weight: bold; text-transform: uppercase; font-size: 11px; color: #666; margin-bottom: 10px; display: block; }
+    .user { background-color: #f0f7ff; border-color: #d0e7ff; }
+    .assistant { background-color: #fff; border-color: #eee; }
+    .system { background-color: #f5f5f5; border-color: #e5e5e5; font-style: italic; }
+    .tool { background-color: #fffaf0; border-color: #eee8d5; font-family: monospace; font-size: 13px; }
+
+    pre { white-space: pre-wrap; word-break: break-all; background: #f4f4f4; padding: 10px; border-radius: 4px; border: 1px solid #ddd; margin: 0; font-size: 13px; }
+    .metadata { font-weight: normal; font-size: 10px; color: #999; text-align: right; margin-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 4px; }
+
+    .msg-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 9px; font-weight: 600; color: #6b7280; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 8px; justify-content: flex-end; }
+    .metric { padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.03); }
+    .metric-think { color: #7c3aed; }
+    .metric-tps { color: #4f46e5; font-weight: 800; background: #eef2ff; }
+    .metric-latency { color: #db2777; }
+    .metric-tool { color: #d97706; }
+    .metric-sigma { color: #374151; border: 1px solid #e5e7eb; }
+
+    .tool-calls { border-top: 1px dashed #eee; margin-top: 15px; padding-top: 10px; }
+    .tool-call { margin-bottom: 15px; }
+    .tool-call strong { display: block; font-size: 12px; margin-bottom: 5px; color: #444; }
+
+    table.args { width: 100%; border-collapse: collapse; font-size: 11px; background: white; }
+    table.args td { border: 1px solid #ddd; padding: 6px; vertical-align: top; }
+    table.args td.param { font-weight: bold; width: 150px; background: #fcfcfc; color: #555; }
+    table.args td.value pre { background: none; border: none; padding: 0; font-size: inherit; }
+
+    .reasoning { background-color: #f9fafb; border-left: 3px solid #e0e7ff; padding: 10px; margin-bottom: 10px; font-size: 11px; color: #6b7280; font-style: italic; }
+    .reasoning-label { font-weight: bold; font-style: normal; font-size: 9px; text-transform: uppercase; color: #4f46e5; margin-bottom: 4px; display: block; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <h1>Gemini CLI Session</h1>
+  <div class="subtitle">Generated on 2026-03-16 21:27:56 | UUID: gemini-session-1773689276</div>
+
+  
+  <div class="stats">
+    <div class="stat-item">
+      <b>Model</b>
+      <div class="stat-value">Gemini</div>
+    </div>
+    <div class="stat-item">
+      <b>Messages</b>
+      <div class="stat-value">
+        In: 3 |
+        Out: 4 |
+        Tools: 5
+        <span style="font-size: 10px; font-weight: normal; color: #6b7280;">
+          (<span style="color: #059669">5</span>/<span style="color: #dc2626">0</span>)
+        </span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <b>Tokens</b>
+      <div class="stat-value">In: 0 / Out: 0</div>
+      
+    </div>
+    <div class="stat-item">
+      <b>Latency / TPS</b>
+      <div class="stat-value">
+        0.0s
+        <span style="font-size: 10px; font-weight: normal; color: #6b7280;">(LLM: 0.0s)</span>
+      </div>
+      <div style="font-size: 10px; font-weight: bold; color: #4f46e5;">
+        TPS: 0.00
+      </div>
+    </div>
+    <div class="stat-item">
+      <b>Total Cost</b>
+      <div class="stat-value" style="color: #059669;">$0.0000</div>
+    </div>
+    <div class="stat-item"><b>Status</b> <div class="stat-value">Completed</div></div>
+  </div>
+
+  
+
+  <div class="messages">
+    
+      <div class="message user">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">user</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;session_context&gt;
+This is the Gemini CLI. We are setting up the context for our chat.
+Today&#39;s date is 2026 M03 16, Mon (formatted according to the user&#39;s locale).
+My operating system is: darwin
+The project&#39;s temporary directory is: /demo/hidden_file
+- **Workspace Directories:**
+  - /demo/opencode-export
+- **Directory Structure:**
+
+Showing up to 200 items (files + folders). Folders or files indicated with ... contain more items not shown, were ignored, or the display limit (200 items) was reached.
+
+/demo/opencode-export/
+├───.gitignore
+├───.ruby-version
+├───anonymize_gemini.rb
+├───convert.rb
+├───Gemfile
+├───Gemfile.lock
+├───LICENSE
+├───Makefile
+├───README.md
+├───ROADMAP.md
+├───template.html.erb
+├───.git/...
+├───.ruby-lsp/
+├───demo/
+│   ├───gemini_report_v_0_0_1.html
+│   ├───gemini_session.json
+│   ├───gemini_session2.json
+│   ├───opencode_report_v_0_0_1.html
+│   ├───opencode_session.json
+│   ├───test_autodetect_gemini.html
+│   └───test_autodetect_opencode.html
+├───lib/
+│   └───session_lens/
+│       ├───helpers.rb
+│       ├───models.rb
+│       ├───version.rb
+│       ├───models/
+│       │   ├───collection.rb
+│       │   ├───execution.rb
+│       │   ├───loop.rb
+│       │   ├───message.rb
+│       │   └───tool_call.rb
+│       └───providers/
+│           ├───gemini_provider.rb
+│           └───opencode_provider.rb
+└───sessions/
+
+
+&lt;/session_context&gt;</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">user</span>
+
+        
+
+        <div class="content">
+          <pre>Can you explore this project and suggest new feature in Roadmap?</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Thought (Signature: REDACTED_SI...)</div>
+          </div>
+        
+
+        <div class="content">
+          <pre>I will start by examining the current `ROADMAP.md` and the core logic in `lib/` and `convert.rb` to understand the project&#39;s purpose and its current trajectory.</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: list_directory
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#pending_list_directory</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">dir_path</td>
+                      <td class="value">
+                        
+                          .
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read_file
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#pending_read_file</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">file_path</td>
+                      <td class="value">
+                        
+                          ROADMAP.md
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read_file
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#read_file_1773688720960_1</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">file_path</td>
+                      <td class="value">
+                        
+                          convert.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: list_directory
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#list_directory_1773688720757_0</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">dir_path</td>
+                      <td class="value">
+                        
+                          lib/session_lens
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+             
+             
+             
+             
+             
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>Directory listing for /demo/opencode-export:
+[DIR] .ruby-lsp
+[DIR] demo
+[DIR] lib
+[DIR] sessions
+.gitignore (40 bytes)
+.ruby-version (6 bytes)
+anonymize_gemini.rb (1413 bytes)
+convert.rb (2871 bytes)
+Gemfile (76 bytes)
+Gemfile.lock (184 bytes)
+LICENSE (1056 bytes)
+Makefile (553 bytes)
+README.md (2706 bytes)
+ROADMAP.md (4084 bytes)
+template.html.erb (11200 bytes)
+
+(2 ignored)</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: list_directory
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#list_directory_1773688720757_0</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">dir_path</td>
+                      <td class="value">
+                        
+                          lib/session_lens
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre># SessionLens Roadmap
+
+## v0.1.0 - Foundations ✅
+- [x] Provider Pattern architecture
+- [x] Initial models (`Execution`, `Loop`, `Message`, `Collection`)
+- [x] OpenCode Provider support
+- [x] ERB-based HTML report generation
+- [x] Added MIT LICENSE file
+
+---
+
+## v0.2.0 - Stability &amp; Quality ✅ (Partial)
+
+### High Priority
+- [ ] Add test suite with RSpec
+  - Unit tests for models (`Execution`, `Loop`, `Message`, `Collection`)
+  - Unit tests for `OpenCodeProvider`
+  - Integration tests for full conversion pipeline
+- [x] Add `.ruby-version` file (recommend Ruby 3.0+)
+- [x] Remove unnecessary Gemfile dependencies (`erb`, `json` are stdlib)
+- [x] Fix potential division by zero in TPS calculation
+- [ ] Add error handling for ERB template rendering
+
+### Code Quality
+- [x] Convert `ToolCall` from Struct to proper class (consistency with other models)
+- [ ] Add RuboCop for style enforcement
+- [x] Add version constant in `lib/session_lens/version.rb`
+- [ ] Extract CLI logic from `convert.rb` into `SessionLens::CLI` class
+
+### Documentation
+- [ ] Add inline YARD documentation for all public methods
+- [ ] Document JSON schema for each provider
+- [ ] Add contributing guidelines (CONTRIBUTING.md)
+
+---
+
+## v0.3.0 - Enhanced Features
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes (e.g., `--theme light|dark|github`)
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [x] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+- [ ] **Groq Provider** - High-speed inference logs
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [x] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+
+---
+
+## Future Considerations
+
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- Support for multi-agent sessions (swarms)
+- Comparison view (diff between sessions)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)
+
+---
+
+## Provider Implementation Guide
+... (rest of the file)
+
+
+To add a new provider:
+
+1. Create `lib/session_lens/providers/{name}_provider.rb`
+2. Implement `self.parse(json) -&gt; Execution` class method
+3. Map provider-specific JSON to domain models:
+   - `Execution`
+   - `Loop`
+   - `Message`
+   - `ToolCall` (Struct)
+4. Register in `PROVIDERS` hash in `convert.rb`
+5. Add tests in `spec/providers/{name}_provider_spec.rb`
+
+---
+
+## Version History
+
+| Version | Status | Target Date |
+|---------|--------|-------------|
+| v0.1.0 | ✅ Current | - |
+| v0.2.0 | 📋 Planned | TBD |
+| v0.3.0 | 📋 Planned | TBD |
+| v0.4.0 | 🗓 Future | TBD |</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read_file
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#read_file_1773688720960_1</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">file_path</td>
+                      <td class="value">
+                        
+                          convert.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require &#39;erb&#39;
+require &#39;json&#39;
+require &#39;time&#39;
+require &#39;optparse&#39;
+
+# Load SessionLens library
+require_relative &#39;lib/session_lens/helpers&#39;
+require_relative &#39;lib/session_lens/models&#39;
+require_relative &#39;lib/session_lens/providers/opencode_provider&#39;
+require_relative &#39;lib/session_lens/providers/gemini_provider&#39;
+
+# --- CLI &amp; Orchestration ---
+
+options = {
+  input: &#39;session.json&#39;,
+  output: &#39;report.html&#39;,
+  template: &#39;template.html.erb&#39;,
+  provider: nil
+}
+
+OptionParser.new do |opts|
+  opts.banner = &#39;Usage: ruby convert.rb [options]&#39;
+  opts.on(&#39;-i&#39;, &#39;--input FILE&#39;, &#39;Input log file (default: session.json)&#39;) { |v| options[:input] = v }
+  opts.on(&#39;-o&#39;, &#39;--output FILE&#39;, &#39;Output HTML file (default: report.html)&#39;) { |v| options[:output] = v }
+  opts.on(&#39;-p&#39;, &#39;--provider NAME&#39;, &#39;Log provider: opencode, gemini (default: auto-detect)&#39;) do |v|
+    options[:provider] = v
+  end
+  opts.on(&#39;-t&#39;, &#39;--template FILE&#39;, &#39;ERB template file (default: template.html.erb)&#39;) { |v| options[:template] = v }
+  opts.on(&#39;-h&#39;, &#39;--help&#39;, &#39;Prints this help&#39;) do
+    puts opts
+    exit
+  end
+end.parse!
+
+PROVIDERS = {
+  &#39;opencode&#39; =&gt; OpenCodeProvider,
+  &#39;gemini&#39;   =&gt; GeminiProvider
+}.freeze
+
+if __FILE__ == $PROGRAM_NAME
+  unless File.exist?(options[:input])
+    puts &quot;Error: Input file &#39;#{options[:input]}&#39; not found.&quot;
+    exit 1
+  end
+
+  unless File.exist?(options[:template])
+    puts &quot;Error: Template file &#39;#{options[:template]}&#39; not found.&quot;
+    exit 1
+  end
+
+  begin
+    json = JSON.parse(File.read(options[:input]))
+
+    # Provider auto-detection
+    if options[:provider].nil?
+      detected_key = PROVIDERS.find { |_k, p| p.respond_to?(:detect) &amp;&amp; p.detect(json) }&amp;.first
+      if detected_key
+        puts &quot;Auto-detected provider: #{detected_key}&quot;
+        options[:provider] = detected_key
+      else
+        puts &quot;Error: Could not auto-detect provider. Please specify with --provider [#{PROVIDERS.keys.join(&#39;, &#39;)}]&quot;
+        exit 1
+      end
+    end
+
+    provider = PROVIDERS[options[:provider]]
+
+
+    unless provider
+      puts &quot;Error: Unknown provider &#39;#{options[:provider]}&#39;. Available: #{PROVIDERS.keys.join(&#39;, &#39;)}&quot;
+      exit 1
+    end
+
+    # Parse and generate models
+    execution = provider.parse(json)
+
+    # Required for ERB binding compatibility with the template
+    messages = execution.loop.messages
+    l = execution.loop
+
+    # Render template
+    template_content = File.read(options[:template])
+    erb = ERB.new(template_content)
+    html = erb.result(binding)
+
+    File.write(options[:output], html)
+    puts &quot;Successfully generated report using &#39;#{options[:provider]}&#39; provider: #{options[:output]}&quot;
+  rescue JSON::ParserError =&gt; e
+    puts &quot;Error parsing JSON: #{e.message}&quot;
+    exit 1
+  rescue StandardError =&gt; e
+    puts &quot;An error occurred: #{e.message}&quot;
+    puts e.backtrace.first(5).join(&quot;\n&quot;)
+    exit 1
+  end
+end
+</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>Directory listing for /demo/opencode-export/lib/session_lens:
+[DIR] models
+[DIR] providers
+helpers.rb (949 bytes)
+models.rb (223 bytes)
+version.rb (74 bytes)
+
+(1 ignored)</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+
+        <div class="content">
+          <pre>I&#39;ve analyzed the project and its roadmap. The current state is a foundation for converting LLM session logs (Gemini and OpenCode) into HTML reports. The roadmap is already quite comprehensive, but I&#39;ve identified several gaps and opportunities for expansion.
+
+I recommend adding the following features to the **ROADMAP.md**:
+
+### 1. Enhanced Interactivity &amp; Visualization
+*   **&quot;Step-by-Step&quot; Replay Mode**: An interactive UI mode that allows users to &quot;play&quot; through the session one message at a time, seeing how the state (and tool calls) evolved.
+*   **Interactive Token Usage Breakdown**: A visual treemap or sunburst chart showing which parts of the conversation (or which tools) consumed the most tokens.
+*   **Mermaid.js Integration**: Automatically generate sequence diagrams for tool-heavy sessions to visualize the flow between the Agent, Tools, and User.
+
+### 2. Analysis &amp; Diagnostics
+*   **Semantic Search &amp; Highlighting**: Beyond simple text search, integrate a lightweight way to highlight &quot;hallucination risks&quot; (e.g., tool outputs that were ignored or contradicted by the model).
+*   **Prompt vs. Completion Latency Heatmap**: A visual indicator for each turn showing where the bottleneck was (Model vs. External Tool).
+*   **Session Comparison (Diff)**: A tool to compare two sessions side-by-side to see how changes in the prompt or model version affected the execution flow and tool usage.
+
+### 3. Workflow &amp; Ecosystem
+*   **Snapshot &amp; Share**: A feature to &quot;freeze&quot; a report with all its assets embedded (Data URI for images/styles) as a single portable HTML file for easy sharing via Slack/Email.
+*   **&quot;Redact&quot; Mode**: A CLI flag to automatically mask potential PII (Passwords, API Keys, Emails) before generating the report for public sharing.
+*   **GitHub Action Integration**: A pre-built action to generate and upload session reports as artifacts in CI/CD pipelines when running agent integration tests.
+
+### 4. Advanced &quot;Session Lens&quot; Features
+*   **Multi-Agent (Swarm) Support**: Support for sessions where multiple agents interact, showing &quot;hand-offs&quot; between different specialized models.
+*   **Feedback Annotation**: Allow users to &quot;vote&quot; (thumbs up/down) or comment on specific turns in the generated HTML and export those annotations back to JSON for dataset fine-tuning.
+
+---
+
+**Would you like me to go ahead and update `ROADMAP.md` with these suggestions, or should I refine any of them first?**</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+             
+             
+             
+             
+             
+             
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">user</span>
+
+        
+
+        <div class="content">
+          <pre>Write in file</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Thought (Signature: REDACTED_SI...)</div>
+          </div>
+        
+
+        <div class="content">
+          <pre>I will update the `ROADMAP.md` file by integrating the new feature suggestions into the existing versioned categories and expanding the &quot;Future Considerations&quot; section.</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: replace
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#replace_1773688782735_0</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">instruction</td>
+                      <td class="value">
+                        
+                          Integrate new feature suggestions into the roadmap: Step-by-Step Replay and Mermaid.js in v0.3.0; Redact Mode and GitHub Action in v0.5.0; Token Usage Breakdown and Latency Heatmap in v0.6.0; and expand Future Considerations with Session Diff, Multi-Agent support, and Feedback Annotation.
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">old_string</td>
+                      <td class="value">
+                        
+                          <pre>## v0.3.0 - Enhanced Features
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes (e.g., `--theme light|dark|github`)
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [x] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+- [ ] **Groq Provider** - High-speed inference logs
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [x] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+
+---
+
+## Future Considerations
+
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- Support for multi-agent sessions (swarms)
+- Comparison view (diff between sessions)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">new_string</td>
+                      <td class="value">
+                        
+                          <pre>## v0.3.0 - Enhanced Features
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+- [ ] **Step-by-Step Replay**: Interactive UI to &quot;play&quot; through the session turn-by-turn
+- [ ] **Mermaid.js Integration**: Generate sequence diagrams for tool-heavy sessions
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes (e.g., `--theme light|dark|github`)
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [x] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+- [ ] **Groq Provider** - High-speed inference logs
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [x] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+- [ ] **Redact Mode**: CLI flag to mask PII (Passwords, API Keys, Emails)
+- [ ] **GitHub Action**: Official integration for generating reports in CI/CD
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+- [ ] **Token Usage Breakdown**: Visual charts (treemap/sunburst) for consumption
+- [ ] **Latency Heatmap**: Visual indicator of bottlenecks (Model vs. External Tool)
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+- [ ] **Hallucination Risk Highlighting**: Identify potential inconsistencies in tool usage
+
+---
+
+## Future Considerations
+
+- **Session Comparison (Diff)**: Side-by-side view to compare prompt/model changes
+- **Multi-Agent (Swarm) Support**: Visualize hand-offs between different agents
+- **Feedback Annotation**: UI for &quot;voting&quot; or commenting on turns for dataset fine-tuning
+- **Snapshot &amp; Share**: Export to a single portable HTML file with all assets embedded
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">file_path</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/ROADMAP.md
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+             
+             
+             
+             
+             
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>Successfully modified file: /demo/opencode-export/ROADMAP.md (1 replacements). Here is the updated code:
+...
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+- [ ] **Step-by-Step Replay**: Interactive UI to &quot;play&quot; through the session turn-by-turn
+- [ ] **Mermaid.js Integration**: Generate sequence diagrams for tool-heavy sessions
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+...
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+- [ ] **Redact Mode**: CLI flag to mask PII (Passwords, API Keys, Emails)
+- [ ] **GitHub Action**: Official integration for generating reports in CI/CD
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+...
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+- [ ] **Token Usage Breakdown**: Visual charts (treemap/sunburst) for consumption
+- [ ] **Latency Heatmap**: Visual indicator of bottlenecks (Model vs. External Tool)
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+- [ ] **Hallucination Risk Highlighting**: Identify potential inconsistencies in tool usage
+
+---
+
+## Future Considerations
+
+- **Session Comparison (Diff)**: Side-by-side view to compare prompt/model changes
+- **Multi-Agent (Swarm) Support**: Visualize hand-offs between different agents
+- **Feedback Annotation**: UI for &quot;voting&quot; or commenting on turns for dataset fine-tuning
+- **Snapshot &amp; Share**: Export to a single portable HTML file with all assets embedded
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)
+
+---
+
+...</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: replace
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#replace_1773688782735_0</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">instruction</td>
+                      <td class="value">
+                        
+                          Integrate new feature suggestions into the roadmap: Step-by-Step Replay and Mermaid.js in v0.3.0; Redact Mode and GitHub Action in v0.5.0; Token Usage Breakdown and Latency Heatmap in v0.6.0; and expand Future Considerations with Session Diff, Multi-Agent support, and Feedback Annotation.
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">old_string</td>
+                      <td class="value">
+                        
+                          <pre>## v0.3.0 - Enhanced Features
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes (e.g., `--theme light|dark|github`)
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [x] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+- [ ] **Groq Provider** - High-speed inference logs
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [x] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+
+---
+
+## Future Considerations
+
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- Support for multi-agent sessions (swarms)
+- Comparison view (diff between sessions)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">new_string</td>
+                      <td class="value">
+                        
+                          <pre>## v0.3.0 - Enhanced Features
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+- [ ] **Search &amp; Filter**: Search message content and filter by role or tool
+- [ ] **Step-by-Step Replay**: Interactive UI to &quot;play&quot; through the session turn-by-turn
+- [ ] **Mermaid.js Integration**: Generate sequence diagrams for tool-heavy sessions
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes (e.g., `--theme light|dark|github`)
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [x] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+- [ ] **Groq Provider** - High-speed inference logs
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [x] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown, pdf)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Add `--watch` mode to auto-rebuild on file changes
+- [ ] Support reading from stdin
+- [ ] **Redact Mode**: CLI flag to mask PII (Passwords, API Keys, Emails)
+- [ ] **GitHub Action**: Official integration for generating reports in CI/CD
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+- [ ] **Token Usage Breakdown**: Visual charts (treemap/sunburst) for consumption
+- [ ] **Latency Heatmap**: Visual indicator of bottlenecks (Model vs. External Tool)
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports
+- [ ] **Hallucination Risk Highlighting**: Identify potential inconsistencies in tool usage
+
+---
+
+## Future Considerations
+
+- **Session Comparison (Diff)**: Side-by-side view to compare prompt/model changes
+- **Multi-Agent (Swarm) Support**: Visualize hand-offs between different agents
+- **Feedback Annotation**: UI for &quot;voting&quot; or commenting on turns for dataset fine-tuning
+- **Snapshot &amp; Share**: Export to a single portable HTML file with all assets embedded
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- API endpoints for programmatic access
+- Offline portability (embed all JS/CSS assets in single HTML)</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">file_path</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/ROADMAP.md
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 21:27:56.653</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+
+        <div class="content">
+          <pre>I&#39;ve updated `ROADMAP.md` with several new features across the planned versions:
+
+*   **v0.3.0 (Reporting)**: Added **Step-by-Step Replay** and **Mermaid.js** sequence diagram integration.
+*   **v0.5.0 (DX)**: Added **Redact Mode** for PII masking and a **GitHub Action** for CI/CD reports.
+*   **v0.6.0 (Analytics)**: Added **Token Usage Breakdown** charts, **Latency Heatmaps**, and **Hallucination Risk Highlighting**.
+*   **Future Considerations**: Added **Session Comparison (Diff)**, **Multi-Agent (Swarm) Support**, and **Feedback Annotation** for dataset fine-tuning.</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+             
+             
+             
+             
+             
+             
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

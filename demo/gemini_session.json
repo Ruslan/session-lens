@@ -1,0 +1,158 @@
+[
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "<session_context>\nThis is the Gemini CLI. We are setting up the context for our chat.\nToday's date is 2026 M03 16, Mon (formatted according to the user's locale).\nMy operating system is: darwin\nThe project's temporary directory is: /demo/hidden_file\n- **Workspace Directories:**\n  - /demo/opencode-export\n- **Directory Structure:**\n\nShowing up to 200 items (files + folders). Folders or files indicated with ... contain more items not shown, were ignored, or the display limit (200 items) was reached.\n\n/demo/opencode-export/\n├───.gitignore\n├───.ruby-version\n├───anonymize_gemini.rb\n├───convert.rb\n├───Gemfile\n├───Gemfile.lock\n├───LICENSE\n├───Makefile\n├───README.md\n├───ROADMAP.md\n├───template.html.erb\n├───.git/...\n├───.ruby-lsp/\n├───demo/\n│   ├───gemini_report_v_0_0_1.html\n│   ├───gemini_session.json\n│   ├───gemini_session2.json\n│   ├───opencode_report_v_0_0_1.html\n│   ├───opencode_session.json\n│   ├───test_autodetect_gemini.html\n│   └───test_autodetect_opencode.html\n├───lib/\n│   └───session_lens/\n│       ├───helpers.rb\n│       ├───models.rb\n│       ├───version.rb\n│       ├───models/\n│       │   ├───collection.rb\n│       │   ├───execution.rb\n│       │   ├───loop.rb\n│       │   ├───message.rb\n│       │   └───tool_call.rb\n│       └───providers/\n│           ├───gemini_provider.rb\n│           └───opencode_provider.rb\n└───sessions/\n\n\n</session_context>"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "Can you explore this project and suggest new feature in Roadmap?"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "I will start by examining the current `ROADMAP.md` and the core logic in `lib/` and `convert.rb` to understand the project's purpose and its current trajectory. \n\n"
+      },
+      {
+        "thoughtSignature": "REDACTED_SIGNATURE_CiEBjz1r",
+        "functionCall": {
+          "name": "list_directory",
+          "args": {
+            "dir_path": "."
+          }
+        }
+      },
+      {
+        "functionCall": {
+          "name": "read_file",
+          "args": {
+            "file_path": "ROADMAP.md"
+          }
+        }
+      },
+      {
+        "functionCall": {
+          "name": "read_file",
+          "args": {
+            "file_path": "convert.rb"
+          }
+        }
+      },
+      {
+        "functionCall": {
+          "name": "list_directory",
+          "args": {
+            "dir_path": "lib/session_lens"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "functionResponse": {
+          "id": "list_directory_1773688720757_0",
+          "name": "list_directory",
+          "response": {
+            "output": "Directory listing for /demo/opencode-export:\n[DIR] .ruby-lsp\n[DIR] demo\n[DIR] lib\n[DIR] sessions\n.gitignore (40 bytes)\n.ruby-version (6 bytes)\nanonymize_gemini.rb (1413 bytes)\nconvert.rb (2871 bytes)\nGemfile (76 bytes)\nGemfile.lock (184 bytes)\nLICENSE (1056 bytes)\nMakefile (553 bytes)\nREADME.md (2706 bytes)\nROADMAP.md (4084 bytes)\ntemplate.html.erb (11200 bytes)\n\n(2 ignored)"
+          }
+        }
+      },
+      {
+        "functionResponse": {
+          "id": "read_file_1773688720960_1",
+          "name": "read_file",
+          "response": {
+            "output": "# SessionLens Roadmap\n\n## v0.1.0 - Foundations ✅\n- [x] Provider Pattern architecture\n- [x] Initial models (`Execution`, `Loop`, `Message`, `Collection`)\n- [x] OpenCode Provider support\n- [x] ERB-based HTML report generation\n- [x] Added MIT LICENSE file\n\n---\n\n## v0.2.0 - Stability & Quality ✅ (Partial)\n\n### High Priority\n- [ ] Add test suite with RSpec\n  - Unit tests for models (`Execution`, `Loop`, `Message`, `Collection`)\n  - Unit tests for `OpenCodeProvider`\n  - Integration tests for full conversion pipeline\n- [x] Add `.ruby-version` file (recommend Ruby 3.0+)\n- [x] Remove unnecessary Gemfile dependencies (`erb`, `json` are stdlib)\n- [x] Fix potential division by zero in TPS calculation\n- [ ] Add error handling for ERB template rendering\n\n### Code Quality\n- [x] Convert `ToolCall` from Struct to proper class (consistency with other models)\n- [ ] Add RuboCop for style enforcement\n- [x] Add version constant in `lib/session_lens/version.rb`\n- [ ] Extract CLI logic from `convert.rb` into `SessionLens::CLI` class\n\n### Documentation\n- [ ] Add inline YARD documentation for all public methods\n- [ ] Document JSON schema for each provider\n- [ ] Add contributing guidelines (CONTRIBUTING.md)\n\n---\n\n## v0.3.0 - Enhanced Features\n\n### Reporting Improvements\n- [ ] Add interactive timeline view (collapsible sections)\n- [ ] Support for multiple sessions in single report\n- [ ] Export to JSON summary format\n- [ ] Add dark mode toggle\n- [ ] **Search & Filter**: Search message content and filter by role or tool\n\n### Templates\n- [ ] Extract HTML partials from template\n  - `_message.html.erb`\n  - `_tool_call.html.erb`\n  - `_stats.html.erb`\n- [ ] Support custom template themes (e.g., `--theme light|dark|github`)\n\n### Performance\n- [ ] Add streaming support for large JSON files\n- [ ] Implement lazy parsing for huge sessions (>10K messages)\n\n---\n\n## v0.4.0 - Multi-Provider Support\n\n### Planned Providers\n- [x] **Gemini Provider** - Google Gemini / Vertex AI logs\n- [ ] **Claude Provider** - Anthropic Claude exports\n- [ ] **OpenAI Provider** - ChatGPT conversation exports\n- [ ] **Groq Provider** - High-speed inference logs\n\n### Provider Infrastructure\n- [ ] Create `BaseProvider` abstract class\n- [x] Add provider detection (auto-detect format from JSON)\n- [ ] Provider registry system for extensibility\n\n---\n\n## v0.5.0 - Developer Experience\n\n### CLI Enhancements\n- [ ] Add `--verbose` flag for detailed output\n- [ ] Add `--format` option (html, json, markdown, pdf)\n- [ ] Add `--filter` option (by role, date range, tool name)\n- [ ] Add `--watch` mode to auto-rebuild on file changes\n- [ ] Support reading from stdin\n\n### Distribution\n- [ ] Package as Ruby gem\n- [ ] Add Homebrew formula\n- [ ] Docker image for non-Ruby users\n\n---\n\n## v0.6.0 - Advanced Analytics\n\n### Metrics Dashboard\n- [ ] Cost analysis over time\n- [ ] Token usage trends\n- [ ] Tool call success rates\n- [ ] Latency distributions\n\n### Insights\n- [ ] Pattern detection in prompts\n- [ ] Error analysis and suggestions\n- [ ] Performance recommendations\n- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports\n\n---\n\n## Future Considerations\n\n- Web interface for real-time visualization\n- Integration with OpenCode directly (plugin architecture)\n- Support for multi-agent sessions (swarms)\n- Comparison view (diff between sessions)\n- API endpoints for programmatic access\n- Offline portability (embed all JS/CSS assets in single HTML)\n\n---\n\n## Provider Implementation Guide\n... (rest of the file)\n\n\nTo add a new provider:\n\n1. Create `lib/session_lens/providers/{name}_provider.rb`\n2. Implement `self.parse(json) -> Execution` class method\n3. Map provider-specific JSON to domain models:\n   - `Execution`\n   - `Loop`\n   - `Message`\n   - `ToolCall` (Struct)\n4. Register in `PROVIDERS` hash in `convert.rb`\n5. Add tests in `spec/providers/{name}_provider_spec.rb`\n\n---\n\n## Version History\n\n| Version | Status | Target Date |\n|---------|--------|-------------|\n| v0.1.0 | ✅ Current | - |\n| v0.2.0 | 📋 Planned | TBD |\n| v0.3.0 | 📋 Planned | TBD |\n| v0.4.0 | 🗓 Future | TBD |"
+          }
+        }
+      },
+      {
+        "functionResponse": {
+          "id": "read_file_1773688721073_2",
+          "name": "read_file",
+          "response": {
+            "output": "#!/usr/bin/env ruby\n# frozen_string_literal: true\n\nrequire 'erb'\nrequire 'json'\nrequire 'time'\nrequire 'optparse'\n\n# Load SessionLens library\nrequire_relative 'lib/session_lens/helpers'\nrequire_relative 'lib/session_lens/models'\nrequire_relative 'lib/session_lens/providers/opencode_provider'\nrequire_relative 'lib/session_lens/providers/gemini_provider'\n\n# --- CLI & Orchestration ---\n\noptions = {\n  input: 'session.json',\n  output: 'report.html',\n  template: 'template.html.erb',\n  provider: nil\n}\n\nOptionParser.new do |opts|\n  opts.banner = 'Usage: ruby convert.rb [options]'\n  opts.on('-i', '--input FILE', 'Input log file (default: session.json)') { |v| options[:input] = v }\n  opts.on('-o', '--output FILE', 'Output HTML file (default: report.html)') { |v| options[:output] = v }\n  opts.on('-p', '--provider NAME', 'Log provider: opencode, gemini (default: auto-detect)') do |v|\n    options[:provider] = v\n  end\n  opts.on('-t', '--template FILE', 'ERB template file (default: template.html.erb)') { |v| options[:template] = v }\n  opts.on('-h', '--help', 'Prints this help') do\n    puts opts\n    exit\n  end\nend.parse!\n\nPROVIDERS = {\n  'opencode' => OpenCodeProvider,\n  'gemini'   => GeminiProvider\n}.freeze\n\nif __FILE__ == $PROGRAM_NAME\n  unless File.exist?(options[:input])\n    puts \"Error: Input file '#{options[:input]}' not found.\"\n    exit 1\n  end\n\n  unless File.exist?(options[:template])\n    puts \"Error: Template file '#{options[:template]}' not found.\"\n    exit 1\n  end\n\n  begin\n    json = JSON.parse(File.read(options[:input]))\n\n    # Provider auto-detection\n    if options[:provider].nil?\n      detected_key = PROVIDERS.find { |_k, p| p.respond_to?(:detect) && p.detect(json) }&.first\n      if detected_key\n        puts \"Auto-detected provider: #{detected_key}\"\n        options[:provider] = detected_key\n      else\n        puts \"Error: Could not auto-detect provider. Please specify with --provider [#{PROVIDERS.keys.join(', ')}]\"\n        exit 1\n      end\n    end\n\n    provider = PROVIDERS[options[:provider]]\n\n\n    unless provider\n      puts \"Error: Unknown provider '#{options[:provider]}'. Available: #{PROVIDERS.keys.join(', ')}\"\n      exit 1\n    end\n\n    # Parse and generate models\n    execution = provider.parse(json)\n\n    # Required for ERB binding compatibility with the template\n    messages = execution.loop.messages\n    l = execution.loop\n\n    # Render template\n    template_content = File.read(options[:template])\n    erb = ERB.new(template_content)\n    html = erb.result(binding)\n\n    File.write(options[:output], html)\n    puts \"Successfully generated report using '#{options[:provider]}' provider: #{options[:output]}\"\n  rescue JSON::ParserError => e\n    puts \"Error parsing JSON: #{e.message}\"\n    exit 1\n  rescue StandardError => e\n    puts \"An error occurred: #{e.message}\"\n    puts e.backtrace.first(5).join(\"\\n\")\n    exit 1\n  end\nend\n"
+          }
+        }
+      },
+      {
+        "functionResponse": {
+          "id": "list_directory_1773688721179_3",
+          "name": "list_directory",
+          "response": {
+            "output": "Directory listing for /demo/opencode-export/lib/session_lens:\n[DIR] models\n[DIR] providers\nhelpers.rb (949 bytes)\nmodels.rb (223 bytes)\nversion.rb (74 bytes)\n\n(1 ignored)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "I've analyzed the project and its roadmap. The current state is a foundation for converting LLM session logs (Gemini and OpenCode) into HTML reports. The roadmap is already quite comprehensive, but I've identified several gaps and opportunities for expansion.\n\nI recommend adding the following features to the **ROADMAP.md**:\n\n### 1. Enhanced Interactivity & Visualization\n*   **\"Step-by-Step\" Replay Mode**: An interactive UI mode that allows users to \"play\" through the session one message at a time, seeing how the state (and tool calls) evolved.\n*   **Interactive Token Usage Breakdown**: A visual treemap or sunburst chart showing which parts of the conversation (or which tools) consumed the most tokens.\n*   **Mermaid.js Integration**: Automatically generate sequence diagrams for tool-heavy sessions to visualize the flow between the Agent, Tools, and User.\n\n### 2. Analysis & Diagnostics\n*   **Semantic Search & Highlighting**: Beyond simple text search, integrate a lightweight way to highlight \"hallucination risks\" (e.g., tool outputs that were ignored or contradicted by the model).\n*   **Prompt vs. Completion Latency Heatmap**: A visual indicator for each turn showing where the bottleneck was (Model vs. External Tool).\n*   **Session Comparison (Diff)**: A tool to compare two sessions side-by-side to see how changes in the prompt or model version affected the execution flow and tool usage.\n\n### 3. Workflow & Ecosystem\n*   **Snapshot & Share**: A feature to \"freeze\" a report with all its assets embedded (Data URI for images/styles) as a single portable HTML file for easy sharing via Slack/Email.\n*   **\"Redact\" Mode**: A CLI flag to automatically mask potential PII (Passwords, API Keys, Emails) before generating the report for public sharing.\n*   **GitHub Action Integration**: A pre-built action to generate and upload session reports as artifacts in CI/CD pipelines when running agent integration tests.\n\n### 4. Advanced \"Session Lens\" Features\n*   **Multi-Agent (Swarm) Support**: Support for sessions where multiple agents interact, showing \"hand-offs\" between different specialized models.\n*   **Feedback Annotation**: Allow users to \"vote\" (thumbs up/down) or comment on specific turns in the generated HTML and export those annotations back to JSON for dataset fine-tuning.\n\n---\n\n**Would you like me to go ahead and update `ROADMAP.md` with these suggestions, or should I refine any of them first?**"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "Write in file"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "I will update the `ROADMAP.md` file by integrating the new feature suggestions into the existing versioned categories and expanding the \"Future Considerations\" section.\n\n"
+      },
+      {
+        "thoughtSignature": "REDACTED_SIGNATURE_CiQBjz1r",
+        "functionCall": {
+          "name": "replace",
+          "args": {
+            "instruction": "Integrate new feature suggestions into the roadmap: Step-by-Step Replay and Mermaid.js in v0.3.0; Redact Mode and GitHub Action in v0.5.0; Token Usage Breakdown and Latency Heatmap in v0.6.0; and expand Future Considerations with Session Diff, Multi-Agent support, and Feedback Annotation.",
+            "old_string": "## v0.3.0 - Enhanced Features\n\n### Reporting Improvements\n- [ ] Add interactive timeline view (collapsible sections)\n- [ ] Support for multiple sessions in single report\n- [ ] Export to JSON summary format\n- [ ] Add dark mode toggle\n- [ ] **Search & Filter**: Search message content and filter by role or tool\n\n### Templates\n- [ ] Extract HTML partials from template\n  - `_message.html.erb`\n  - `_tool_call.html.erb`\n  - `_stats.html.erb`\n- [ ] Support custom template themes (e.g., `--theme light|dark|github`)\n\n### Performance\n- [ ] Add streaming support for large JSON files\n- [ ] Implement lazy parsing for huge sessions (>10K messages)\n\n---\n\n## v0.4.0 - Multi-Provider Support\n\n### Planned Providers\n- [x] **Gemini Provider** - Google Gemini / Vertex AI logs\n- [ ] **Claude Provider** - Anthropic Claude exports\n- [ ] **OpenAI Provider** - ChatGPT conversation exports\n- [ ] **Groq Provider** - High-speed inference logs\n\n### Provider Infrastructure\n- [ ] Create `BaseProvider` abstract class\n- [x] Add provider detection (auto-detect format from JSON)\n- [ ] Provider registry system for extensibility\n\n---\n\n## v0.5.0 - Developer Experience\n\n### CLI Enhancements\n- [ ] Add `--verbose` flag for detailed output\n- [ ] Add `--format` option (html, json, markdown, pdf)\n- [ ] Add `--filter` option (by role, date range, tool name)\n- [ ] Add `--watch` mode to auto-rebuild on file changes\n- [ ] Support reading from stdin\n\n### Distribution\n- [ ] Package as Ruby gem\n- [ ] Add Homebrew formula\n- [ ] Docker image for non-Ruby users\n\n---\n\n## v0.6.0 - Advanced Analytics\n\n### Metrics Dashboard\n- [ ] Cost analysis over time\n- [ ] Token usage trends\n- [ ] Tool call success rates\n- [ ] Latency distributions\n\n### Insights\n- [ ] Pattern detection in prompts\n- [ ] Error analysis and suggestions\n- [ ] Performance recommendations\n- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports\n\n---\n\n## Future Considerations\n\n- Web interface for real-time visualization\n- Integration with OpenCode directly (plugin architecture)\n- Support for multi-agent sessions (swarms)\n- Comparison view (diff between sessions)\n- API endpoints for programmatic access\n- Offline portability (embed all JS/CSS assets in single HTML)",
+            "new_string": "## v0.3.0 - Enhanced Features\n\n### Reporting Improvements\n- [ ] Add interactive timeline view (collapsible sections)\n- [ ] Support for multiple sessions in single report\n- [ ] Export to JSON summary format\n- [ ] Add dark mode toggle\n- [ ] **Search & Filter**: Search message content and filter by role or tool\n- [ ] **Step-by-Step Replay**: Interactive UI to \"play\" through the session turn-by-turn\n- [ ] **Mermaid.js Integration**: Generate sequence diagrams for tool-heavy sessions\n\n### Templates\n- [ ] Extract HTML partials from template\n  - `_message.html.erb`\n  - `_tool_call.html.erb`\n  - `_stats.html.erb`\n- [ ] Support custom template themes (e.g., `--theme light|dark|github`)\n\n### Performance\n- [ ] Add streaming support for large JSON files\n- [ ] Implement lazy parsing for huge sessions (>10K messages)\n\n---\n\n## v0.4.0 - Multi-Provider Support\n\n### Planned Providers\n- [x] **Gemini Provider** - Google Gemini / Vertex AI logs\n- [ ] **Claude Provider** - Anthropic Claude exports\n- [ ] **OpenAI Provider** - ChatGPT conversation exports\n- [ ] **Groq Provider** - High-speed inference logs\n\n### Provider Infrastructure\n- [ ] Create `BaseProvider` abstract class\n- [x] Add provider detection (auto-detect format from JSON)\n- [ ] Provider registry system for extensibility\n\n---\n\n## v0.5.0 - Developer Experience\n\n### CLI Enhancements\n- [ ] Add `--verbose` flag for detailed output\n- [ ] Add `--format` option (html, json, markdown, pdf)\n- [ ] Add `--filter` option (by role, date range, tool name)\n- [ ] Add `--watch` mode to auto-rebuild on file changes\n- [ ] Support reading from stdin\n- [ ] **Redact Mode**: CLI flag to mask PII (Passwords, API Keys, Emails)\n- [ ] **GitHub Action**: Official integration for generating reports in CI/CD\n\n### Distribution\n- [ ] Package as Ruby gem\n- [ ] Add Homebrew formula\n- [ ] Docker image for non-Ruby users\n\n---\n\n## v0.6.0 - Advanced Analytics\n\n### Metrics Dashboard\n- [ ] Cost analysis over time\n- [ ] Token usage trends\n- [ ] Tool call success rates\n- [ ] Latency distributions\n- [ ] **Token Usage Breakdown**: Visual charts (treemap/sunburst) for consumption\n- [ ] **Latency Heatmap**: Visual indicator of bottlenecks (Model vs. External Tool)\n\n### Insights\n- [ ] Pattern detection in prompts\n- [ ] Error analysis and suggestions\n- [ ] Performance recommendations\n- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports\n- [ ] **Hallucination Risk Highlighting**: Identify potential inconsistencies in tool usage\n\n---\n\n## Future Considerations\n\n- **Session Comparison (Diff)**: Side-by-side view to compare prompt/model changes\n- **Multi-Agent (Swarm) Support**: Visualize hand-offs between different agents\n- **Feedback Annotation**: UI for \"voting\" or commenting on turns for dataset fine-tuning\n- **Snapshot & Share**: Export to a single portable HTML file with all assets embedded\n- Web interface for real-time visualization\n- Integration with OpenCode directly (plugin architecture)\n- API endpoints for programmatic access\n- Offline portability (embed all JS/CSS assets in single HTML)",
+            "file_path": "/demo/opencode-export/ROADMAP.md"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "functionResponse": {
+          "id": "replace_1773688782735_0",
+          "name": "replace",
+          "response": {
+            "output": "Successfully modified file: /demo/opencode-export/ROADMAP.md (1 replacements). Here is the updated code:\n...\n- [ ] Add interactive timeline view (collapsible sections)\n- [ ] Support for multiple sessions in single report\n- [ ] Export to JSON summary format\n- [ ] Add dark mode toggle\n- [ ] **Search & Filter**: Search message content and filter by role or tool\n- [ ] **Step-by-Step Replay**: Interactive UI to \"play\" through the session turn-by-turn\n- [ ] **Mermaid.js Integration**: Generate sequence diagrams for tool-heavy sessions\n\n### Templates\n- [ ] Extract HTML partials from template\n  - `_message.html.erb`\n  - `_tool_call.html.erb`\n...\n- [ ] Add `--verbose` flag for detailed output\n- [ ] Add `--format` option (html, json, markdown, pdf)\n- [ ] Add `--filter` option (by role, date range, tool name)\n- [ ] Add `--watch` mode to auto-rebuild on file changes\n- [ ] Support reading from stdin\n- [ ] **Redact Mode**: CLI flag to mask PII (Passwords, API Keys, Emails)\n- [ ] **GitHub Action**: Official integration for generating reports in CI/CD\n\n### Distribution\n- [ ] Package as Ruby gem\n- [ ] Add Homebrew formula\n- [ ] Docker image for non-Ruby users\n...\n### Metrics Dashboard\n- [ ] Cost analysis over time\n- [ ] Token usage trends\n- [ ] Tool call success rates\n- [ ] Latency distributions\n- [ ] **Token Usage Breakdown**: Visual charts (treemap/sunburst) for consumption\n- [ ] **Latency Heatmap**: Visual indicator of bottlenecks (Model vs. External Tool)\n\n### Insights\n- [ ] Pattern detection in prompts\n- [ ] Error analysis and suggestions\n- [ ] Performance recommendations\n- [ ] **PDI Masking**: Automatically identify and mask sensitive data in reports\n- [ ] **Hallucination Risk Highlighting**: Identify potential inconsistencies in tool usage\n\n---\n\n## Future Considerations\n\n- **Session Comparison (Diff)**: Side-by-side view to compare prompt/model changes\n- **Multi-Agent (Swarm) Support**: Visualize hand-offs between different agents\n- **Feedback Annotation**: UI for \"voting\" or commenting on turns for dataset fine-tuning\n- **Snapshot & Share**: Export to a single portable HTML file with all assets embedded\n- Web interface for real-time visualization\n- Integration with OpenCode directly (plugin architecture)\n- API endpoints for programmatic access\n- Offline portability (embed all JS/CSS assets in single HTML)\n\n---\n\n..."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "I've updated `ROADMAP.md` with several new features across the planned versions:\n\n*   **v0.3.0 (Reporting)**: Added **Step-by-Step Replay** and **Mermaid.js** sequence diagram integration.\n*   **v0.5.0 (DX)**: Added **Redact Mode** for PII masking and a **GitHub Action** for CI/CD reports.\n*   **v0.6.0 (Analytics)**: Added **Token Usage Breakdown** charts, **Latency Heatmaps**, and **Hallucination Risk Highlighting**.\n*   **Future Considerations**: Added **Session Comparison (Diff)**, **Multi-Agent (Swarm) Support**, and **Feedback Annotation** for dataset fine-tuning."
+      }
+    ]
+  }
+]

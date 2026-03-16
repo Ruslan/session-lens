@@ -1,0 +1,6 @@
+sessions/
+.DS_Store
+*.html
+!demo/*.html
+.ruby-lsp/
+*.gem

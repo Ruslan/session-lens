@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Project review and suggestions</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #333; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 5px; }
+    .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+    .stats { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 25px; font-size: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .stat-item b { color: #6b7280; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .stat-value { font-size: 16px; font-weight: 700; color: #111827; }
+
+    .message { margin-bottom: 25px; padding: 15px; border-radius: 8px; border: 1px solid #eee; position: relative; }
+    .role { font-weight: bold; text-transform: uppercase; font-size: 11px; color: #666; margin-bottom: 10px; display: block; }
+    .user { background-color: #f0f7ff; border-color: #d0e7ff; }
+    .assistant { background-color: #fff; border-color: #eee; }
+    .system { background-color: #f5f5f5; border-color: #e5e5e5; font-style: italic; }
+    .tool { background-color: #fffaf0; border-color: #eee8d5; font-family: monospace; font-size: 13px; }
+
+    pre { white-space: pre-wrap; word-break: break-all; background: #f4f4f4; padding: 10px; border-radius: 4px; border: 1px solid #ddd; margin: 0; font-size: 13px; }
+    .metadata { font-weight: normal; font-size: 10px; color: #999; text-align: right; margin-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 4px; }
+
+    .msg-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 9px; font-weight: 600; color: #6b7280; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 8px; justify-content: flex-end; }
+    .metric { padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.03); }
+    .metric-think { color: #7c3aed; }
+    .metric-tps { color: #4f46e5; font-weight: 800; background: #eef2ff; }
+    .metric-latency { color: #db2777; }
+    .metric-tool { color: #d97706; }
+    .metric-sigma { color: #374151; border: 1px solid #e5e7eb; }
+
+    .tool-calls { border-top: 1px dashed #eee; margin-top: 15px; padding-top: 10px; }
+    .tool-call { margin-bottom: 15px; }
+    .tool-call strong { display: block; font-size: 12px; margin-bottom: 5px; color: #444; }
+
+    table.args { width: 100%; border-collapse: collapse; font-size: 11px; background: white; }
+    table.args td { border: 1px solid #ddd; padding: 6px; vertical-align: top; }
+    table.args td.param { font-weight: bold; width: 150px; background: #fcfcfc; color: #555; }
+    table.args td.value pre { background: none; border: none; padding: 0; font-size: inherit; }
+
+    .reasoning { background-color: #f9fafb; border-left: 3px solid #e0e7ff; padding: 10px; margin-bottom: 10px; font-size: 11px; color: #6b7280; font-style: italic; }
+    .reasoning-label { font-weight: bold; font-style: normal; font-size: 9px; text-transform: uppercase; color: #4f46e5; margin-bottom: 4px; display: block; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <h1>Project review and suggestions</h1>
+  <div class="subtitle">Generated on 2026-03-16 21:27:56 | UUID: ses_3081c4cccffe8ycNS7znn6vumS</div>
+
+  
+  <div class="stats">
+    <div class="stat-item">
+      <b>Model</b>
+      <div class="stat-value">glm-5</div>
+    </div>
+    <div class="stat-item">
+      <b>Messages</b>
+      <div class="stat-value">
+        In: 2 |
+        Out: 8 |
+        Tools: 19
+        <span style="font-size: 10px; font-weight: normal; color: #6b7280;">
+          (<span style="color: #059669">18</span>/<span style="color: #dc2626">1</span>)
+        </span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <b>Tokens</b>
+      <div class="stat-value">In: 33,990 / Out: 2,627</div>
+      
+        <div style="font-size: 10px; color: #6b7280;">Cached: 110,176</div>
+      
+    </div>
+    <div class="stat-item">
+      <b>Latency / TPS</b>
+      <div class="stat-value">
+        182.5s
+        <span style="font-size: 10px; font-weight: normal; color: #6b7280;">(LLM: 162.2s)</span>
+      </div>
+      <div style="font-size: 10px; font-weight: bold; color: #4f46e5;">
+        TPS: 16.19
+      </div>
+    </div>
+    <div class="stat-item">
+      <b>Total Cost</b>
+      <div class="stat-value" style="color: #059669;">$0.0644</div>
+    </div>
+    <div class="stat-item"><b>Status</b> <div class="stat-value">Completed</div></div>
+  </div>
+
+  
+
+  <div class="messages">
+    
+      <div class="message user">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:40.871</span>
+        </div>
+
+        <span class="role">user</span>
+
+        
+
+        <div class="content">
+          <pre>Hello, check this project and suggest changes!</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:23:40.891</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">The user wants me to check the project and suggest changes. Let me start by exploring the codebase to understand what this project is about, its structure, and then I can provide suggestions.
+
+I should:
+1. Look at the directory structure
+2. Read key configuration files (package.json, README, etc.)
+3. Understand the codebase structure
+4. Look for any obvious issues or improvements
+
+Let me start with exploring the projectstructure.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre>I&#39;ll explore the project structure to understand what it does and suggestimprovements.</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_f541</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          ls -la
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          List project files
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_dd15</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          find . -type f -name &quot;*.json&quot; -o -name &quot;*.md&quot; -o -name &quot;*.yaml&quot; -o -name &quot;*.yml&quot; | grep -v node_modules | head -20
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          Find config and documentation files
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: glob
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_1e13</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">pattern</td>
+                      <td class="value">
+                        
+                          **/*.{js,ts,go,py}
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 12,194 / Out 204
+                 
+                   (Cached: 480)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 9.22s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 12.81</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 15.920s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0129</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 16s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:40.891</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>total 1272
+drwxr-xr-x  13 ru  admin     416 Mar 16 20:13 .
+drwxr-xr-x  12 ru  admin     384 Mar 16 19:35 ..
+drwxr-xr-x  10 ru  admin     320 Mar 16 20:21 .git
+-rw-r--r--   1 ru  admin      25 Mar 16 19:55 .gitignore
+drwxr-xr-x@  6 ru  admin     192 Mar 16 19:40 .ruby-lsp
+-rwxr-xr-x@  1 ru  admin    2350 Mar 16 20:11 convert.rb
+-rw-r--r--@  1 ru  admin     119 Mar 16 20:11 Gemfile
+-rw-r--r--@  1 ru  admin     184 Mar 16 19:40 Gemfile.lock
+drwxr-xr-x   3 ru  admin      96 Mar 16 20:10 lib
+-rw-r--r--   1 ru  admin    2227 Mar 16 20:08 README.md
+-rw-r--r--@  1 ru  admin  328191 Mar 16 20:22 report.html
+-rw-r--r--   1 ru  admin  283471 Mar 16 19:36 session.json
+-rw-r--r--   1 ru  admin   11155 Mar 16 20:22 template.html.erb
+</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_f541</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          ls -la
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          List project files
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:40.891</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>./session.json
+./README.md
+</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_dd15</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          find . -type f -name &quot;*.json&quot; -o -name &quot;*.md&quot; -o -name &quot;*.yaml&quot; -o -name &quot;*.yml&quot; | grep -v node_modules | head -20
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          Find config and documentation files
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:40.891</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>No files found</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: glob
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_1e13</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">pattern</td>
+                      <td class="value">
+                        
+                          **/*.{js,ts,go,py}
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">This appears to be a Ruby project. Let me read the key files to understand what it does:
+- README.md
+- convert.rb
+- Gemfile
+- template.html.erb
+- lib directory
+- session.json (just to understand the structure)
+
+Let me read these files inparallel.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_6db7</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/README.md
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_1021</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/convert.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_d43b</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/Gemfile
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_74d6</span>
+                  
+                  
+                    <span style="color: red; font-weight: bold;">[FAILED]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/report.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_68b2</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          ls -la lib/
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          List files in lib directory
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 12,766 / Out 191
+                 
+                   (Cached: 480)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 5.08s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 17.36</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 11.002s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0135</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 27s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/README.md&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # SessionLens 🔍
+2: 
+3: SessionLens is a universal AI session visualizer that converts raw JSON logs from various AI platforms into beautiful, analytical HTML reports.
+4: 
+5: Originally built for **OpenCode**, SessionLens is designed with a provider-based architecture to support multiple AI ecosystems.
+6: 
+7: ## Features
+8: 
+9: - **📊 Multi-Provider Support**: Built-in logic to handle different JSON formats (OpenCode, with more coming soon).
+10: - **💰 Financial Insights**: Detailed cost tracking per message and per session.
+11: - **⚡ Performance Metrics**: Token counts (input, output, cached), TPS (Tokens Per Second), and Latency.
+12: - **🧠 Deep Reasoning**: Dedicated visualization for model thinking/reasoning blocks.
+13: - **🛠 Tool Audit**: Full visibility into tool calls, arguments, and execution results.
+14: - **🕒 Timeline View**: Precise timestamps for every interaction.
+15: 
+16: ## Supported Providers
+17: 
+18: | Provider | Status | Description |
+19: |----------|--------|-------------|
+20: | `opencode` | ✅ Active | Full support for OpenCode `session.json` |
+21: | `gemini` | 🗓 Planned | Google Gemini / Vertex AI logs |
+22: | `claude` | 🗓 Planned | Anthropic Claude exports |
+23: | `openai` | 🗓 Planned | ChatGPT conversation exports |
+24: 
+25: ## Requirements
+26: 
+27: - Ruby (2.7 or higher)
+28: - No external gems required.
+29: 
+30: ## Usage
+31: 
+32: ```bash
+33: ruby convert.rb --input session.json --output report.html --provider opencode
+34: ```
+35: 
+36: ### Options
+37: 
+38: | Option | Shorthand | Description | Default |
+39: |--------|-----------|-------------|---------|
+40: | `--input` | `-i` | Path to the source log file | `session.json` |
+41: | `--output` | `-o` | Path for the HTML report | `report.html` |
+42: | `--provider`| `-p` | Format provider (`opencode`) | `opencode` |
+43: | `--template` | `-t` | Path to custom ERB template | `template.html.erb` |
+44: 
+45: ## Architecture
+46: 
+47: SessionLens uses a **Provider Pattern**. Each provider translates platform-specific JSON into a standardized set of Domain Models (`Execution`, `Loop`, `Message`, `ToolCall`), which are then rendered via a unified ERB template.
+48: 
+49: ## Contributing
+50: 
+51: Created to enhance AI transparency and auditability (inspired by [OpenCode Issue #9387](https://github.com/anomalyco/opencode/issues/9387)). Contributions for new providers are welcome!
+52: 
+53: ## License
+54: 
+55: MIT
+
+(End of file - total 55 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_6db7</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/README.md
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/convert.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: #!/usr/bin/env ruby
+2: # frozen_string_literal: true
+3: 
+4: require &#39;erb&#39;
+5: require &#39;json&#39;
+6: require &#39;time&#39;
+7: require &#39;optparse&#39;
+8: 
+9: # Load SessionLens library
+10: require_relative &#39;lib/session_lens/helpers&#39;
+11: require_relative &#39;lib/session_lens/models&#39;
+12: require_relative &#39;lib/session_lens/providers/opencode_provider&#39;
+13: 
+14: # --- CLI &amp; Orchestration ---
+15: 
+16: options = {
+17:   input: &#39;session.json&#39;,
+18:   output: &#39;report.html&#39;,
+19:   template: &#39;template.html.erb&#39;,
+20:   provider: &#39;opencode&#39;
+21: }
+22: 
+23: OptionParser.new do |opts|
+24:   opts.banner = &#39;Usage: ruby convert.rb [options]&#39;
+25:   opts.on(&#39;-i&#39;, &#39;--input FILE&#39;, &#39;Input log file (default: session.json)&#39;) { |v| options[:input] = v }
+26:   opts.on(&#39;-o&#39;, &#39;--output FILE&#39;, &#39;Output HTML file (default: report.html)&#39;) { |v| options[:output] = v }
+27:   opts.on(&#39;-p&#39;, &#39;--provider NAME&#39;, &#39;Log provider: opencode, gemini, claude (default: opencode)&#39;) do |v|
+28:     options[:provider] = v
+29:   end
+30:   opts.on(&#39;-t&#39;, &#39;--template FILE&#39;, &#39;ERB template file (default: template.html.erb)&#39;) { |v| options[:template] = v }
+31:   opts.on(&#39;-h&#39;, &#39;--help&#39;, &#39;Prints this help&#39;) do
+32:     puts opts
+33:     exit
+34:   end
+35: end.parse!
+36: 
+37: PROVIDERS = {
+38:   &#39;opencode&#39; =&gt; OpenCodeProvider
+39: }.freeze
+40: 
+41: if __FILE__ == $PROGRAM_NAME
+42:   unless File.exist?(options[:input])
+43:     puts &quot;Error: Input file &#39;#{options[:input]}&#39; not found.&quot;
+44:     exit 1
+45:   end
+46: 
+47:   unless File.exist?(options[:template])
+48:     puts &quot;Error: Template file &#39;#{options[:template]}&#39; not found.&quot;
+49:     exit 1
+50:   end
+51: 
+52:   begin
+53:     json = JSON.parse(File.read(options[:input]))
+54:     provider = PROVIDERS[options[:provider]]
+55: 
+56:     unless provider
+57:       puts &quot;Error: Unknown provider &#39;#{options[:provider]}&#39;. Available: #{PROVIDERS.keys.join(&#39;, &#39;)}&quot;
+58:       exit 1
+59:     end
+60: 
+61:     # Parse and generate models
+62:     execution = provider.parse(json)
+63: 
+64:     # Required for ERB binding compatibility with the template
+65:     messages = execution.loop.messages
+66:     l = execution.loop
+67: 
+68:     # Render template
+69:     template_content = File.read(options[:template])
+70:     erb = ERB.new(template_content)
+71:     html = erb.result(binding)
+72: 
+73:     File.write(options[:output], html)
+74:     puts &quot;Successfully generated report using &#39;#{options[:provider]}&#39; provider: #{options[:output]}&quot;
+75:   rescue JSON::ParserError =&gt; e
+76:     puts &quot;Error parsing JSON: #{e.message}&quot;
+77:     exit 1
+78:   rescue StandardError =&gt; e
+79:     puts &quot;An error occurred: #{e.message}&quot;
+80:     puts e.backtrace.first(5).join(&quot;\n&quot;)
+81:     exit 1
+82:   end
+83: end
+
+(End of file - total 83 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_1021</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/convert.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/Gemfile&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: source &#39;https://rubygems.org&#39;
+4: 
+5: # gem &quot;rails&quot;
+6: 
+7: gem &#39;erb&#39;, &#39;~&gt; 6.0&#39;
+8: gem &#39;json&#39;, &#39;~&gt; 2.19&#39;
+
+(End of file - total 8 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_d43b</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/Gemfile
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_74d6</span>
+                  
+                  
+                    <span style="color: red; font-weight: bold;">[FAILED]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/report.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:23:56.812</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>total 0
+drwxr-xr-x   3 ru  admin   96 Mar 16 20:10 .
+drwxr-xr-x  13 ru  admin  416 Mar 16 20:13 ..
+drwxr-xr-x   6 ru  admin  192 Mar 16 20:10 session_lens
+</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_68b2</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          ls -la lib/
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          List files in lib directory
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:24:07.815</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Good, so this is a Ruby project called SessionLens that converts AI session JSON logs into HTML reports. Let me look at the lib/session_lens directory structure and read the keyfiles.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_73c9</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          find lib -type f -name &quot;*.rb&quot;
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          Find all Ruby files inlib
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 1,912 / Out 67
+                 
+                   (Cached: 13,280)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 1.20s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 12.84</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 5.219s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0048</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 32s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:07.815</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>lib/session_lens/helpers.rb
+lib/session_lens/providers/opencode_provider.rb
+lib/session_lens/models/loop.rb
+lib/session_lens/models/collection.rb
+lib/session_lens/models/message.rb
+lib/session_lens/models/execution.rb
+lib/session_lens/models.rb
+</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: bash
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_73c9</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">command</td>
+                      <td class="value">
+                        
+                          find lib -type f -name &quot;*.rb&quot;
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">description</td>
+                      <td class="value">
+                        
+                          Find all Ruby files inlib
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Let me read all these Ruby files to understand the fullcodebase.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_b8a5</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_75ef</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/helpers.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_94c2</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/providers/opencode_provider.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_9021</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/execution.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_a278</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/loop.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_a569</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/message.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_7477</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/collection.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 116 / Out 228
+                 
+                   (Cached: 15,200)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 2.57s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 45.30</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 5.033s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0039</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 37s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/models.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: # Load all models
+4: require_relative &#39;models/collection&#39;
+5: require_relative &#39;models/execution&#39;
+6: require_relative &#39;models/loop&#39;
+7: require_relative &#39;models/message&#39;
+
+(End of file - total 7 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_b8a5</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/helpers.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: # --- Rails-style Polyfills &amp; Helpers ---
+4: class Object
+5:   def presence
+6:     return unless respond_to?(:empty?) ? !empty? : !nil?
+7: 
+8:     self
+9:   end
+10: 
+11:   def present?
+12:     respond_to?(:empty?) ? !empty? : !!self
+13:   end
+14: 
+15:   def blank?
+16:     !present?
+17:   end
+18: end
+19: 
+20: class String
+21:   def humanize
+22:     capitalize.gsub(&#39;_&#39;, &#39; &#39;)
+23:   end
+24: end
+25: 
+26: module TimeHelpers
+27:   def current
+28:     Time.now
+29:   end
+30: end
+31: Time.extend(TimeHelpers)
+32: 
+33: def number_with_delimiter(number)
+34:   number.to_s.gsub(/(\d)(?=(\d\d\d)+(?!\d))/, &#39;\\1,&#39;)
+35: end
+36: 
+37: def number_with_precision(number, precision: 2)
+38:   format(&quot;%.#{precision}f&quot;, number)
+39: end
+40: 
+41: def distance_of_time_in_words(seconds)
+42:   return &#39;0s&#39; if seconds.to_f &lt;= 0
+43: 
+44:   if seconds &lt; 60
+45:     &quot;#{seconds.round}s&quot;
+46:   elsif seconds &lt; 3600
+47:     &quot;#{(seconds / 60).to_i}m #{(seconds % 60).round}s&quot;
+48:   else
+49:     &quot;#{(seconds / 3600).to_i}h #{((seconds % 3600) / 60).to_i}m&quot;
+50:   end
+51: end
+
+(End of file - total 51 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_75ef</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/helpers.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/providers/opencode_provider.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: # --- Provider for OpenCode Format ---
+4: 
+5: class OpenCodeProvider
+6:   def self.parse(json)
+7:     info = json[&#39;info&#39;] || {}
+8:     messages = []
+9:     cum_dur = 0.0
+10: 
+11:     (json[&#39;messages&#39;] || []).each do |m|
+12:       m_info = m[&#39;info&#39;] || {}
+13: 
+14:       # 1. Build ToolCall objects first
+15:       tcs = (m[&#39;parts&#39;] || []).select { |p| p[&#39;type&#39;] == &#39;tool&#39; }.map do |p|
+16:         tc = Struct.new(:function_name, :is_success, :duration, :arguments, :output, :call_id).new
+17:         tc.function_name = p[&#39;tool&#39;]
+18:         tc.is_success = p.dig(&#39;state&#39;, &#39;status&#39;) == &#39;completed&#39;
+19:         tc.arguments = p.dig(&#39;state&#39;, &#39;input&#39;)
+20:         tc.output = p.dig(&#39;state&#39;, &#39;output&#39;)
+21:         tc.call_id = p[&#39;callID&#39;]
+22:         time = p[&#39;time&#39;]
+23:         tc.duration = (time &amp;&amp; time[&#39;end&#39;] &amp;&amp; time[&#39;start&#39;]) ? (time[&#39;end&#39;] - time[&#39;start&#39;]) / 1000.0 : 0.0
+24:         tc
+25:       end
+26: 
+27:       # 2. Main message (User or Assistant Call)
+28:       msg = Message.new(
+29:         role: m_info[&#39;role&#39;],
+30:         created_at: Time.at((m_info.dig(&#39;time&#39;, &#39;created&#39;) || 0) / 1000.0),
+31:         content: (m[&#39;parts&#39;] || []).select { |p| p[&#39;type&#39;] == &#39;text&#39; }.map { |p| p[&#39;text&#39;] }.join(&quot;\n&quot;),
+32:         reasoning: (m[&#39;parts&#39;] || []).select { |p| p[&#39;type&#39;] == &#39;reasoning&#39; }.map { |p| p[&#39;text&#39;] }.join(&quot;\n&quot;),
+33:         cost: m_info[&#39;cost&#39;].to_f,
+34:         tool_calls: tcs,
+35:         raw_info: m_info,
+36:         finish_reason: m_info[&#39;finish&#39;]
+37:       )
+38: 
+39:       # Metrics for assistant
+40:       if msg.role == &#39;assistant&#39;
+41:         tokens = m_info[&#39;tokens&#39;] || {}
+42:         msg.tokens_input = tokens[&#39;input&#39;].to_i
+43:         msg.tokens_output = tokens[&#39;output&#39;].to_i
+44:         msg.tokens_cached = tokens.dig(&#39;cache&#39;, &#39;read&#39;).to_i
+45: 
+46:         if m_info.dig(&#39;time&#39;, &#39;completed&#39;) &amp;&amp; m_info.dig(&#39;time&#39;, &#39;created&#39;)
+47:           msg.duration_generation = (m_info[&#39;time&#39;][&#39;completed&#39;] - m_info[&#39;time&#39;][&#39;created&#39;]) / 1000.0
+48:         end
+49:         msg.tps = tokens[&#39;output&#39;].to_f / msg.duration_generation if msg.duration_generation &gt; 0
+50: 
+51:         (m[&#39;parts&#39;] || []).each do |p|
+52:           if p[&#39;type&#39;] == &#39;reasoning&#39; &amp;&amp; p.dig(&#39;time&#39;, &#39;end&#39;) &amp;&amp; p.dig(&#39;time&#39;, &#39;start&#39;)
+53:             msg.duration_thinking += (p[&#39;time&#39;][&#39;end&#39;] - p[&#39;time&#39;][&#39;start&#39;]) / 1000.0
+54:           end
+55:         end
+56:       end
+57: 
+58:       msg.cumulative_duration = cum_dur + msg.duration_generation
+59:       cum_dur = msg.cumulative_duration
+60:       messages &lt;&lt; msg
+61: 
+62:       # 3. Virtual &quot;Tool&quot; result messages (one for each tool call)
+63:       tcs.each do |tc|
+64:         tool_msg = Message.new(
+65:           role: &#39;tool&#39;,
+66:           created_at: msg.created_at + tc.duration,
+67:           content: tc.output,
+68:           tool_calls: [tc], # Keep TC for metrics/status in footer
+69:           raw_info: {}
+70:         )
+71:         messages &lt;&lt; tool_msg
+72:       end
+73:     end
+74: 
+75: 
+76:     time_info = info[&#39;time&#39;] || {}
+77:     dur_total = time_info[&#39;updated&#39;] &amp;&amp; time_info[&#39;created&#39;] ? (time_info[&#39;updated&#39;] - time_info[&#39;created&#39;]) / 1000.0 : 0.0
+78: 
+79:     l = Loop.new(messages: messages, duration_total: dur_total)
+80: 
+81:     # Model info
+82:     agent_model = nil
+83:     first_ast = (json[&#39;messages&#39;] || []).find { |m| m.dig(&#39;info&#39;, &#39;role&#39;) == &#39;assistant&#39; }
+84:     if first_ast
+85:       model_name = first_ast.dig(&#39;info&#39;, &#39;modelID&#39;) || first_ast.dig(&#39;info&#39;, &#39;model&#39;, &#39;modelID&#39;)
+86:       agent_model = Struct.new(:name).new(model_name)
+87:     end
+88: 
+89:     Execution.new(id: info[&#39;id&#39;], title: info[&#39;title&#39;], loop: l, agent_model: agent_model)
+90:   end
+91: end
+
+(End of file - total 91 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_94c2</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/providers/opencode_provider.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/models/execution.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: class Execution
+4:   attr_accessor :id, :title, :loop, :system_prompt, :agent_model
+5: 
+6:   def initialize(id:, title:, loop:, system_prompt: nil, agent_model: nil)
+7:     @id = id
+8:     @title = title
+9:     @loop = loop
+10:     @system_prompt = system_prompt
+11:     @agent_model = agent_model
+12:   end
+13: end
+
+(End of file - total 13 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_9021</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/execution.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/models/loop.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: class Loop
+4:   attr_accessor :messages, :tool_calls, :tokens_prompt, :tokens_completion, :tokens_prompt_cached,
+5:                 :duration_total, :duration_generation, :status, :total_cost
+6: 
+7:   def initialize(messages:, duration_total: 0.0, status: &#39;completed&#39;)
+8:     @messages = Collection.new(messages)
+9:     # Get unique tool calls (some might be shared between assistant call and tool result message)
+10:     @tool_calls = Collection.new(@messages.flat_map(&amp;:tool_calls).uniq)
+11:     @duration_total = duration_total
+12:     @status = status
+13: 
+14:     assistant_msgs = @messages.select { |m| m.role == &#39;assistant&#39; }
+15:     @total_cost = assistant_msgs.sum(&amp;:cost)
+16:     @tokens_prompt = assistant_msgs.sum { |m| m.raw_info.dig(&#39;tokens&#39;, &#39;input&#39;).to_i }
+17:     @tokens_completion = assistant_msgs.sum { |m| m.raw_info.dig(&#39;tokens&#39;, &#39;output&#39;).to_i }
+18:     @tokens_prompt_cached = assistant_msgs.sum { |m| m.raw_info.dig(&#39;tokens&#39;, &#39;cache&#39;, &#39;read&#39;).to_i }
+19:     @duration_generation = assistant_msgs.sum(&amp;:duration_generation)
+20:   end
+21: end
+
+(End of file - total 21 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_a278</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/loop.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/models/message.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: class Message
+4:   attr_accessor :role, :created_at, :content, :reasoning_content, :tool_calls,
+5:                 :duration_generation, :duration_thinking, :ttft, :tps, :cumulative_duration,
+6:                 :raw_info, :cost, :finish_reason, :tokens_input, :tokens_output, :tokens_cached
+7: 
+8:   def initialize(role:, created_at:, content:, cost: 0.0, reasoning: &quot;&quot;, tool_calls: [], raw_info: {}, finish_reason: nil)
+9:     @role = role
+10:     @created_at = created_at
+11:     @content = content
+12:     @cost = cost
+13:     @reasoning_content = reasoning
+14:     @tool_calls = Collection.new(tool_calls)
+15:     @raw_info = raw_info
+16:     @duration_generation = 0.0
+17:     @duration_thinking = 0.0
+18:     @cumulative_duration = 0.0
+19:     @finish_reason = finish_reason
+20:     @tokens_input = 0
+21:     @tokens_output = 0
+22:     @tokens_cached = 0
+23:   end
+24: end
+25: 
+
+(End of file - total 25 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_a569</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/message.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:13.036</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/lib/session_lens/models/collection.rb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: # frozen_string_literal: true
+2: 
+3: class Collection &lt; Array
+4:   module GroupingMethods
+5:     def count
+6:       transform_values(&amp;:count)
+7:     end
+8:   end
+9: 
+10:   def group(attr)
+11:     h = group_by { |i| i.send(attr) }
+12:     h.extend(GroupingMethods)
+13:     h
+14:   end
+15: 
+16:   def where(filters = {})
+17:     Collection.new(select { |i| filters.all? { |k, v| i.send(k) == v } })
+18:   end
+19: 
+20:   def sum(&amp;block)
+21:     map(&amp;block).inject(0, :+)
+22:   end
+23: end
+
+(End of file - total 23 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_7477</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/lib/session_lens/models/collection.rb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:24:18.069</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Now let me look at the template file to understand the HTML generation, and also check the .gitignore file.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_d842</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/template.html.erb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_00d9</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/.gitignore
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 3,083 / Out 78
+                 
+                   (Cached: 15,296)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 1.08s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 26.67</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 2.925s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0064</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 40s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:18.069</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/template.html.erb&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: &lt;!DOCTYPE html&gt;
+2: &lt;html&gt;
+3: &lt;head&gt;
+4:   &lt;meta charset=&quot;utf-8&quot;&gt;
+5:   &lt;title&gt;&lt;%= execution.title.presence || &quot;Execution ##{execution.id}&quot; %&gt;&lt;/title&gt;
+6:   &lt;style&gt;
+7:     body { font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #333; max-width: 1000px; margin: 40px auto; padding: 0 -webkit-calc(20px); padding: 0 calc(20px); }
+8:     h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 5px; }
+9:     .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+10: 
+11:     .stats { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 25px; font-size: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+12:     .stat-item b { color: #6b7280; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+13:     .stat-value { font-size: 16px; font-weight: 700; color: #111827; }
+14: 
+15:     .message { margin-bottom: 25px; padding: 15px; border-radius: 8px; border: 1px solid #eee; position: relative; }
+16:     .role { font-weight: bold; text-transform: uppercase; font-size: 11px; color: #666; margin-bottom: 10px; display: block; }
+17:     .user { background-color: #f0f7ff; border-color: #d0e7ff; }
+18:     .assistant { background-color: #fff; border-color: #eee; }
+19:     .system { background-color: #f5f5f5; border-color: #e5e5e5; font-style: italic; }
+20:     .tool { background-color: #fffaf0; border-color: #eee8d5; font-family: monospace; font-size: 13px; }
+21: 
+22:     pre { white-space: pre-wrap; word-break: break-all; background: #f4f4f4; padding: 10px; border-radius: 4px; border: 1px solid #ddd; margin: 0; font-size: 13px; }
+23:     .metadata { font-weight: normal; font-size: 10px; color: #999; text-align: right; margin-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 4px; }
+24: 
+25:     .msg-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 9px; font-weight: 600; color: #6b7280; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 8px; justify-content: flex-end; }
+26:     .metric { padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.03); }
+27:     .metric-ttft { color: #059669; }
+28:     .metric-think { color: #7c3aed; }
+29:     .metric-tps { color: #4f46e5; font-weight: 800; background: #eef2ff; }
+30:     .metric-latency { color: #db2777; }
+31:     .metric-tool { color: #d97706; }
+32:     .metric-sigma { color: #374151; border: 1px solid #e5e7eb; }
+33: 
+34:     .tool-calls { border-top: 1px dashed #eee; margin-top: 15px; padding-top: 10px; }
+35:     .tool-call { margin-bottom: 15px; }
+36:     .tool-call strong { display: block; font-size: 12px; margin-bottom: 5px; color: #444; }
+37: 
+38:     table.args { width: 100%; border-collapse: collapse; font-size: 11px; background: white; }
+39:     table.args td { border: 1px solid #ddd; padding: 6px; vertical-align: top; }
+40:     table.args td.param { font-weight: bold; width: 150px; background: #fcfcfc; color: #555; }
+41:     table.args td.value pre { background: none; border: none; padding: 0; font-size: inherit; }
+42: 
+43:     .reasoning { background-color: #f9fafb; border-left: 3px solid #e0e7ff; padding: 10px; margin-bottom: 10px; font-size: 11px; color: #6b7280; font-style: italic; }
+44:     .reasoning-label { font-weight: bold; font-style: normal; font-size: 9px; text-transform: uppercase; color: #4f46e5; margin-bottom: 4px; display: block; opacity: 0.7; }
+45:   &lt;/style&gt;
+46: &lt;/head&gt;
+47: &lt;body&gt;
+48:   &lt;h1&gt;&lt;%= execution.title.presence || &quot;Execution ##{execution.id}&quot; %&gt;&lt;/h1&gt;
+49:   &lt;div class=&quot;subtitle&quot;&gt;Generated on &lt;%= Time.current.strftime(&quot;%Y-%m-%d %H:%M:%S&quot;) %&gt; | UUID: &lt;%= execution.id %&gt;&lt;/div&gt;
+50: 
+51:   &lt;%
+52:     l = execution.loop
+53:     counts = l.messages.group(:role).count
+54:     tool_counts = l.tool_calls.group(:is_success).count
+55:     solve_tasks = l.tool_calls.where(function_name: &#39;solve_task&#39;)
+56:     solve_success = solve_tasks.where(is_success: true).count
+57:     solve_failed = solve_tasks.where(is_success: false).count
+58:   %&gt;
+59:   &lt;div class=&quot;stats&quot;&gt;
+60:     &lt;div class=&quot;stat-item&quot;&gt;
+61:       &lt;b&gt;Model&lt;/b&gt;
+62:       &lt;div class=&quot;stat-value&quot;&gt;&lt;%= execution.agent_model&amp;.name %&gt;&lt;/div&gt;
+63:     &lt;/div&gt;
+64:     &lt;div class=&quot;stat-item&quot;&gt;
+65:       &lt;b&gt;Messages&lt;/b&gt;
+66:       &lt;div class=&quot;stat-value&quot;&gt;
+67:         In: &lt;%= (counts[&#39;user&#39;] || 0) + (counts[&#39;system&#39;] || 0) %&gt; |
+68:         Out: &lt;%= counts[&#39;assistant&#39;] || 0 %&gt; |
+69:         Tools: &lt;%= l.tool_calls.count %&gt;
+70:         &lt;span style=&quot;font-size: 10px; font-weight: normal; color: #6b7280;&quot;&gt;
+71:           (&lt;span style=&quot;color: #059669&quot;&gt;&lt;%= tool_counts[true] || 0 %&gt;&lt;/span&gt;/&lt;span style=&quot;color: #dc2626&quot;&gt;&lt;%= tool_counts[false] || 0 %&gt;&lt;/span&gt;)
+72:         &lt;/span&gt;
+73:       &lt;/div&gt;
+74:     &lt;/div&gt;
+75:     &lt;div class=&quot;stat-item&quot;&gt;
+76:       &lt;b&gt;Tokens&lt;/b&gt;
+77:       &lt;div class=&quot;stat-value&quot;&gt;In: &lt;%= number_with_delimiter(l.tokens_prompt) %&gt; / Out: &lt;%= number_with_delimiter(l.tokens_completion) %&gt;&lt;/div&gt;
+78:       &lt;% if l.tokens_prompt_cached &gt; 0 %&gt;
+79:         &lt;div style=&quot;font-size: 10px; color: #6b7280;&quot;&gt;Cached: &lt;%= number_with_delimiter(l.tokens_prompt_cached) %&gt;&lt;/div&gt;
+80:       &lt;% end %&gt;
+81:     &lt;/div&gt;
+82:     &lt;div class=&quot;stat-item&quot;&gt;
+83:       &lt;b&gt;Latency / TPS&lt;/b&gt;
+84:       &lt;div class=&quot;stat-value&quot;&gt;
+85:         &lt;%= l.duration_total.round(1) %&gt;s
+86:         &lt;span style=&quot;font-size: 10px; font-weight: normal; color: #6b7280;&quot;&gt;(LLM: &lt;%= l.duration_generation.round(1) %&gt;s)&lt;/span&gt;
+87:       &lt;/div&gt;
+88:       &lt;div style=&quot;font-size: 10px; font-weight: bold; color: #4f46e5;&quot;&gt;
+89:         TPS: &lt;%= l.duration_generation &gt; 0 ? (l.tokens_completion.to_f / l.duration_generation).round(2) : &quot;0.00&quot; %&gt;
+90:       &lt;/div&gt;
+91:     &lt;/div&gt;
+92:     &lt;div class=&quot;stat-item&quot;&gt;
+93:       &lt;b&gt;Total Cost&lt;/b&gt;
+94:       &lt;div class=&quot;stat-value&quot; style=&quot;color: #059669;&quot;&gt;$&lt;%= number_with_precision(l.total_cost, precision: 4) %&gt;&lt;/div&gt;
+95:     &lt;/div&gt;
+96:     &lt;% if solve_tasks.any? %&gt;
+97:       &lt;div class=&quot;stat-item&quot;&gt;
+98:         &lt;b&gt;Solve Task&lt;/b&gt;
+99:         &lt;div class=&quot;stat-value&quot;&gt;
+100:           &lt;span style=&quot;color: #059669&quot;&gt;&lt;%= solve_success %&gt;&lt;/span&gt; / &lt;span style=&quot;color: #dc2626&quot;&gt;&lt;%= solve_failed %&gt;&lt;/span&gt;
+101:           &lt;span style=&quot;font-size: 10px; font-weight: normal; color: #6b7280;&quot;&gt;of &lt;%= solve_tasks.count %&gt;&lt;/span&gt;
+102:         &lt;/div&gt;
+103:       &lt;/div&gt;
+104:     &lt;% end %&gt;
+105:     &lt;div class=&quot;stat-item&quot;&gt;&lt;b&gt;Status&lt;/b&gt; &lt;div class=&quot;stat-value&quot;&gt;&lt;%= l.status.humanize %&gt;&lt;/div&gt;&lt;/div&gt;
+106:   &lt;/div&gt;
+107: 
+108:   &lt;% if execution.system_prompt.present? %&gt;
+109:     &lt;div class=&quot;message system&quot;&gt;
+110:       &lt;span class=&quot;role&quot;&gt;system&lt;/span&gt;
+111:       &lt;div class=&quot;content&quot;&gt;&lt;pre&gt;&lt;%= execution.system_prompt %&gt;&lt;/pre&gt;&lt;/div&gt;
+112:     &lt;/div&gt;
+113:   &lt;% end %&gt;
+114: 
+115:   &lt;div class=&quot;messages&quot;&gt;
+116:     &lt;% messages.each do |msg| %&gt;
+117:       &lt;div class=&quot;message &lt;%= msg.role %&gt;&quot;&gt;
+118:         &lt;div class=&quot;metadata&quot;&gt;
+119:           &lt;% if msg.finish_reason.present? %&gt;
+120:             &lt;span class=&quot;finish-reason&quot; style=&quot;margin-right: 10px; font-style: italic; color: #6b7280;&quot;&gt;Finish: &lt;%= msg.finish_reason %&gt;&lt;/span&gt;
+121:           &lt;% end %&gt;
+122:           &lt;span class=&quot;timestamp&quot;&gt;&lt;%= msg.created_at.strftime(&quot;%Y-%m-%d %H:%M:%S.%L&quot;) %&gt;&lt;/span&gt;
+123:         &lt;/div&gt;
+124: 
+125:         &lt;span class=&quot;role&quot;&gt;&lt;%= msg.role %&gt;&lt;/span&gt;
+126: 
+127:         &lt;% if msg.reasoning_content.present? %&gt;
+128:           &lt;div class=&quot;reasoning&quot;&gt;
+129:             &lt;span class=&quot;reasoning-label&quot;&gt;Thinking&lt;/span&gt;
+130:             &lt;div style=&quot;white-space: pre-wrap;&quot;&gt;&lt;%= msg.reasoning_content %&gt;&lt;/div&gt;
+131:           &lt;/div&gt;
+132:         &lt;% end %&gt;
+133: 
+134:         &lt;div class=&quot;content&quot;&gt;
+135:           &lt;pre&gt;&lt;%= msg.content %&gt;&lt;/pre&gt;
+136:         &lt;/div&gt;
+137: 
+138:         &lt;% if msg.tool_calls.any? %&gt;
+139:           &lt;div class=&quot;tool-calls&quot;&gt;
+140:             &lt;% msg.tool_calls.each do |atc| %&gt;
+141:               &lt;div class=&quot;tool-call&quot;&gt;
+142:                 &lt;strong&gt;Tool: &lt;%= atc.function_name %&gt;
+143:                   &lt;% if atc.respond_to?(:call_id) &amp;&amp; atc.call_id.present? %&gt;
+144:                     &lt;span style=&quot;font-size: 10px; color: #999; font-weight: normal;&quot;&gt;#&lt;%= atc.call_id %&gt;&lt;/span&gt;
+145:                   &lt;% end %&gt;
+146:                   &lt;% if atc.is_success %&gt;
+147:                     &lt;span style=&quot;color: green; font-weight: bold;&quot;&gt;[SUCCESS]&lt;/span&gt;
+148:                   &lt;% else %&gt;
+149:                     &lt;span style=&quot;color: red; font-weight: bold;&quot;&gt;[FAILED]&lt;/span&gt;
+150:                   &lt;% end %&gt;
+151:                   &lt;% if atc.duration &gt; 0 %&gt;
+152:                     &lt;span style=&quot;font-size: 10px; color: #d97706; margin-left: 5px;&quot;&gt;&lt;%= atc.duration.round(3) %&gt;s&lt;/span&gt;
+153:                   &lt;% end %&gt;
+154:                 &lt;/strong&gt;
+155:                 &lt;table class=&quot;args&quot;&gt;
+156:                   &lt;% (atc.arguments || {}).each do |param, value| %&gt;
+157:                     &lt;tr&gt;
+158:                       &lt;td class=&quot;param&quot;&gt;&lt;%= param %&gt;&lt;/td&gt;
+159:                       &lt;td class=&quot;value&quot;&gt;
+160:                         &lt;% if value.to_s.include?(&quot;\n&quot;) %&gt;
+161:                           &lt;pre&gt;&lt;%= value %&gt;&lt;/pre&gt;
+162:                         &lt;% else %&gt;
+163:                           &lt;%= value %&gt;
+164:                         &lt;% end %&gt;
+165:                       &lt;/td&gt;
+166:                     &lt;/tr&gt;
+167:                   &lt;% end %&gt;
+168:                 &lt;/table&gt;
+169:               &lt;/div&gt;
+170:             &lt;% end %&gt;
+171:           &lt;/div&gt;
+172:         &lt;% end %&gt;
+173: 
+174:         &lt;div class=&quot;msg-footer&quot;&gt;
+175:           &lt;% if msg.role == &quot;assistant&quot; %&gt;
+176:              &lt;% if msg.tokens_input &gt; 0 || msg.tokens_output &gt; 0 %&gt;
+177:                &lt;span class=&quot;metric&quot; style=&quot;color: #6b7280;&quot;&gt;
+178:                  Tokens: In &lt;%= number_with_delimiter(msg.tokens_input) %&gt; / Out &lt;%= number_with_delimiter(msg.tokens_output) %&gt;
+179:                  &lt;% if msg.tokens_cached &gt; 0 %&gt;
+180:                    (Cached: &lt;%= number_with_delimiter(msg.tokens_cached) %&gt;)
+181:                  &lt;% end %&gt;
+182:                &lt;/span&gt;
+183:              &lt;% end %&gt;
+184:              &lt;% if msg.respond_to?(:ttft) &amp;&amp; msg.ttft.to_f &gt; 0 %&gt;
+185:                &lt;span class=&quot;metric metric-ttft&quot;&gt;TTFT: &lt;%= number_with_precision(msg.ttft, precision: 2) %&gt;s&lt;/span&gt;
+186:              &lt;% end %&gt;
+187:              &lt;% if msg.respond_to?(:duration_thinking) &amp;&amp; msg.duration_thinking.to_f &gt; 0 %&gt;
+188:                &lt;span class=&quot;metric metric-think&quot;&gt;Think: &lt;%= number_with_precision(msg.duration_thinking, precision: 2) %&gt;s&lt;/span&gt;
+189:              &lt;% end %&gt;
+190:              &lt;% tps = msg.respond_to?(:tps) ? msg.tps.to_f : 0 %&gt;
+191:              &lt;% if tps &gt; 0 %&gt;
+192:                &lt;span class=&quot;metric metric-tps&quot;&gt;TPS: &lt;%= number_with_precision(tps, precision: 2) %&gt;&lt;/span&gt;
+193:              &lt;% end %&gt;
+194:              &lt;% latency = msg.duration_generation.to_f %&gt;
+195:              &lt;% if latency &gt; 0 %&gt;
+196:                &lt;span class=&quot;metric metric-latency&quot;&gt;Latency: &lt;%= number_with_precision(latency, precision: 3) %&gt;s&lt;/span&gt;
+197:              &lt;% end %&gt;
+198:              &lt;% if msg.respond_to?(:cost) &amp;&amp; msg.cost &gt; 0 %&gt;
+199:                &lt;span class=&quot;metric&quot; style=&quot;color: #059669; background: #ecfdf5;&quot;&gt;Cost: $&lt;%= number_with_precision(msg.cost, precision: 4) %&gt;&lt;/span&gt;
+200:              &lt;% end %&gt;
+201:           &lt;% end %&gt;
+202: 
+203:           &lt;% if msg.role == &quot;tool&quot; %&gt;
+204:             &lt;% tool_dur = msg.tool_calls.to_a.sum { |tc| tc.duration.to_f } %&gt;
+205:             &lt;% if tool_dur &gt; 0 %&gt;
+206:               &lt;span class=&quot;metric metric-tool&quot;&gt;Tool: &lt;%= number_with_precision(tool_dur, precision: 3) %&gt;s&lt;/span&gt;
+207:             &lt;% end %&gt;
+208:           &lt;% end %&gt;
+209: 
+210:           &lt;span class=&quot;metric metric-sigma&quot;&gt;Σ &lt;%=
+211:              cum_dur = msg.respond_to?(:cumulative_duration) ? (msg.cumulative_duration || 0.0) : 0.0
+212:              cum_dur &gt; 300 ? distance_of_time_in_words(cum_dur) : &quot;#{number_with_precision(cum_dur, precision: 1)}s&quot;
+213:           %&gt;&lt;/span&gt;
+214:         &lt;/div&gt;
+215:       &lt;/div&gt;
+216:     &lt;% end %&gt;
+217:   &lt;/div&gt;
+218: &lt;/body&gt;
+219: &lt;/html&gt;
+
+(End of file - total 219 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_d842</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/template.html.erb
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:24:18.069</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>&lt;path&gt;/demo/opencode-export/.gitignore&lt;/path&gt;
+&lt;type&gt;file&lt;/type&gt;
+&lt;content&gt;1: session.json
+2: report.html
+
+(End of file - total 2 lines)
+&lt;/content&gt;</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: read
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_00d9</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/.gitignore
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: stop</span>
+          
+          <span class="timestamp">2026-03-16 20:24:20.996</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">Now I have a good understanding of the project. Let me summarize my findings and suggest improvements.
+
+## Project Summary
+This is **SessionLens** - a Ruby tool that converts AI session JSON logs (currently OpenCode format) into beautiful HTML reports. It&#39;s a well-organized project following the provider pattern architecture.
+
+## Observations
+
+### Strengths
+1. Clean architecture with provider pattern for extensibility
+2. Good separation of concerns (models, providers, helpers)
+3. Nice HTML template with detailed metrics
+4. Good use of Ruby idioms
+
+### Areas for Improvement
+
+1. **No tests** - Missing test coverage
+2. **Gemfile containsstdlib gems** - `erb` and `json` are part of Ruby stdlib, no need for Gemfile
+3. **No error handling for template rendering** - ERB errors could crash the script4. **Limited .gitignore** - Should include more common Ruby ignores
+5. **No version file** - No version tracking
+6. **No .ruby-version file** - Should specify Ruby version
+7. **Unused `report.rb` reference?** - Was looking for it but it doesn&#39;t exist (not an issue)
+8. **Struct vs class for ToolCall** - Inconsistent with other models
+9. **Time.current usage** - Needs `TimeHelpers` module but it&#39;s extended, seems fine
+10. **No caching for expensive operations** - Could be useful for large sessions
+
+Let me provide concise feedback.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre>## SessionLens Review
+
+This is a well-structured Ruby project that converts AI session JSON logs to HTML reports.
+
+### Key Suggestions
+
+**Critical:**
+1. **Add tests** - No test coverage exists. Add `rspec` or `minitest`
+
+2. **Remove unnecessary dependencies** - `erb` and `json` are Ruby stdlib:
+```ruby
+# Gemfile - these aren&#39;t needed
+gem &#39;erb&#39;, &#39;~&gt; 6.0&#39;    # stdlib
+gem &#39;json&#39;, &#39;~&gt; 2.19&#39;  # stdlib
+```
+
+3. **Add .ruby-version file** - Pin Ruby version for consistency
+
+**Improvements:**
+4. **Inconsistent model design** - `ToolCall` uses `Struct` while others use classes. Considermaking it a proper class like `Message`, `Loop`, `Execution`
+
+5. **Missing error handling** - Template rendering errors aren&#39;t caught:
+```ruby
+# convert.rb:71
+erb = ERB.new(template_content)
+html = erb.result(binding)  # Could raise RuntimeError
+```
+
+6. **Enhance .gitignore**:
+```
+session.json
+report.html
+*.gem
+/.bundle/
+/.yardoc/
+```
+
+7. **Add version constant** - Track version in `lib/session_lens/version.rb`
+
+8. **Metric calculation bug potential** - Line 49 in `opencode_provider.rb`:
+```ruby
+msg.tps = tokens[&#39;output&#39;].to_f / msg.duration_generation if msg.duration_generation &gt; 0
+```
+Division by zero is guarded, but `tokens[&#39;output&#39;]` could be nil.
+
+**Nice-to-haves:**
+- Add RuboCop for style enforcement
+- Consider extracting HTML template partials for maintainability
+- Add a CLI class instead of inline script in `convert.rb`
+
+Overall: Solid foundation with extensible provider architecture. Adding tests would be the highest priority improvement.</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 3,877 / Out 705
+                 
+                   (Cached: 18,432)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 54.42s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 11.95</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 59.020s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0098</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 1m 39s</span>
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:25:40.134</span>
+        </div>
+
+        <span class="role">user</span>
+
+        
+
+        <div class="content">
+          <pre>Write Roadmap markdown file!</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 1m 39s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: tool-calls</span>
+          
+          <span class="timestamp">2026-03-16 20:25:40.144</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">The user wants me to create a Roadmap markdown file for the SessionLens project. I should create a comprehensive roadmap that outlines the future development plans, improvements, and features based on my analysis of the codebase.
+
+Let me create a ROADMAP.md file that includes:
+1. Short-term goals (fixes and improvements)
+2. Medium-term goals (new features)
+3. Long-term goals (major enhancements)
+4. Provider support timeline</div>
+          </div>
+        
+
+        <div class="content">
+          <pre></pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: write
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_84fd</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/ROADMAP.md
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">content</td>
+                      <td class="value">
+                        
+                          <pre>#SessionLens Roadmap
+
+## v0.2.0 - Stability &amp; Quality
+
+### High Priority
+- [ ] Add test suite with RSpec
+  - Unit tests for models (`Execution`, `Loop`, `Message`, `Collection`)
+  - Unit tests for `OpenCodeProvider`
+  - Integration tests for full conversion pipeline
+- [ ] Add `.ruby-version` file (recommend Ruby 3.0+)
+- [ ] Remove unnecessary Gemfile dependencies (`erb`, `json` are stdlib)
+- [ ] Fix potential division by zero in TPS calculation
+- [ ] Add error handling for ERB template rendering
+
+### Code Quality
+- [ ] Convert `ToolCall` from Struct to proper class (consistency with other models)
+- [ ] Add RuboCop for style enforcement
+- [ ] Add version constant in `lib/session_lens/version.rb`
+- [ ] Extract CLI logic from `convert.rb` into `SessionLens::CLI` class
+
+### Documentation
+- [ ] Add inline YARD documentation for all public methods
+- [ ] Document JSON schema for each provider
+- [ ] Add contributing guidelines (CONTRIBUTING.md)
+
+---
+
+## v0.3.0 - EnhancedFeatures
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [ ] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [ ] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Support reading from stdin
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+
+---
+
+## Future Considerations
+
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- Support for multi-agent sessions
+- Comparison view (diff between sessions)
+- API endpoints for programmatic access
+
+---
+
+## Provider Implementation Guide
+
+To add a new provider:
+
+1. Create `lib/session_lens/providers/{name}_provider.rb`
+2. Implement `self.parse(json) -&gt; Execution` class method
+3. Map provider-specific JSON to domain models:
+   - `Execution`
+   - `Loop`
+   - `Message`
+   - `ToolCall` (Struct)
+4. Register in `PROVIDERS` hash in `convert.rb`
+5. Add tests in `spec/providers/{name}_provider_spec.rb`
+
+---
+
+## Version History
+
+| Version | Status | Target Date |
+|---------|--------|-------------|
+| v0.1.0 | ✅ Current | - |
+| v0.2.0 | 📋 Planned | TBD |
+| v0.3.0 | 📋 Planned | TBD |
+| v0.4.0 | 🗓 Future | TBD |</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 15 / Out 994
+                 
+                   (Cached: 23,008)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 45.20s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 20.17</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 49.293s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0078</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 2m 28s</span>
+        </div>
+      </div>
+    
+      <div class="message tool">
+        <div class="metadata">
+          
+          <span class="timestamp">2026-03-16 20:25:40.144</span>
+        </div>
+
+        <span class="role">tool</span>
+
+        
+
+        <div class="content">
+          <pre>Wrote file successfully.</pre>
+        </div>
+
+        
+          <div class="tool-calls">
+            
+              <div class="tool-call">
+                <strong>Tool: write
+                  
+                    <span style="font-size: 10px; color: #999; font-weight: normal;">#call_84fd</span>
+                  
+                  
+                    <span style="color: green; font-weight: bold;">[SUCCESS]</span>
+                  
+                  
+                </strong>
+                <table class="args">
+                  
+                    <tr>
+                      <td class="param">filePath</td>
+                      <td class="value">
+                        
+                          /demo/opencode-export/ROADMAP.md
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="param">content</td>
+                      <td class="value">
+                        
+                          <pre>#SessionLens Roadmap
+
+## v0.2.0 - Stability &amp; Quality
+
+### High Priority
+- [ ] Add test suite with RSpec
+  - Unit tests for models (`Execution`, `Loop`, `Message`, `Collection`)
+  - Unit tests for `OpenCodeProvider`
+  - Integration tests for full conversion pipeline
+- [ ] Add `.ruby-version` file (recommend Ruby 3.0+)
+- [ ] Remove unnecessary Gemfile dependencies (`erb`, `json` are stdlib)
+- [ ] Fix potential division by zero in TPS calculation
+- [ ] Add error handling for ERB template rendering
+
+### Code Quality
+- [ ] Convert `ToolCall` from Struct to proper class (consistency with other models)
+- [ ] Add RuboCop for style enforcement
+- [ ] Add version constant in `lib/session_lens/version.rb`
+- [ ] Extract CLI logic from `convert.rb` into `SessionLens::CLI` class
+
+### Documentation
+- [ ] Add inline YARD documentation for all public methods
+- [ ] Document JSON schema for each provider
+- [ ] Add contributing guidelines (CONTRIBUTING.md)
+
+---
+
+## v0.3.0 - EnhancedFeatures
+
+### Reporting Improvements
+- [ ] Add interactive timeline view (collapsible sections)
+- [ ] Support for multiple sessions in single report
+- [ ] Export to JSON summary format
+- [ ] Add dark mode toggle
+
+### Templates
+- [ ] Extract HTML partials from template
+  - `_message.html.erb`
+  - `_tool_call.html.erb`
+  - `_stats.html.erb`
+- [ ] Support custom template themes
+
+### Performance
+- [ ] Add streaming support for large JSON files
+- [ ] Implement lazy parsing for huge sessions (&gt;10K messages)
+
+---
+
+## v0.4.0 - Multi-Provider Support
+
+### Planned Providers
+- [ ] **Gemini Provider** - Google Gemini / Vertex AI logs
+- [ ] **Claude Provider** - Anthropic Claude exports
+- [ ] **OpenAI Provider** - ChatGPT conversation exports
+
+### Provider Infrastructure
+- [ ] Create `BaseProvider` abstract class
+- [ ] Add provider detection (auto-detect format from JSON)
+- [ ] Provider registry system for extensibility
+
+---
+
+## v0.5.0 - Developer Experience
+
+### CLI Enhancements
+- [ ] Add `--verbose` flag for detailed output
+- [ ] Add `--format` option (html, json, markdown)
+- [ ] Add `--filter` option (by role, date range, tool name)
+- [ ] Support reading from stdin
+
+### Distribution
+- [ ] Package as Ruby gem
+- [ ] Add Homebrew formula
+- [ ] Docker image for non-Ruby users
+
+---
+
+## v0.6.0 - Advanced Analytics
+
+### Metrics Dashboard
+- [ ] Cost analysis over time
+- [ ] Token usage trends
+- [ ] Tool call success rates
+- [ ] Latency distributions
+
+### Insights
+- [ ] Pattern detection in prompts
+- [ ] Error analysis and suggestions
+- [ ] Performance recommendations
+
+---
+
+## Future Considerations
+
+- Web interface for real-time visualization
+- Integration with OpenCode directly (plugin architecture)
+- Support for multi-agent sessions
+- Comparison view (diff between sessions)
+- API endpoints for programmatic access
+
+---
+
+## Provider Implementation Guide
+
+To add a new provider:
+
+1. Create `lib/session_lens/providers/{name}_provider.rb`
+2. Implement `self.parse(json) -&gt; Execution` class method
+3. Map provider-specific JSON to domain models:
+   - `Execution`
+   - `Loop`
+   - `Message`
+   - `ToolCall` (Struct)
+4. Register in `PROVIDERS` hash in `convert.rb`
+5. Add tests in `spec/providers/{name}_provider_spec.rb`
+
+---
+
+## Version History
+
+| Version | Status | Target Date |
+|---------|--------|-------------|
+| v0.1.0 | ✅ Current | - |
+| v0.2.0 | 📋 Planned | TBD |
+| v0.3.0 | 📋 Planned | TBD |
+| v0.4.0 | 🗓 Future | TBD |</pre>
+                        
+                      </td>
+                    </tr>
+                  
+                </table>
+              </div>
+            
+          </div>
+        
+
+        <div class="msg-footer">
+          
+
+          
+            
+            
+          
+
+          <span class="metric metric-sigma">Σ 0s</span>
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="metadata">
+          
+            <span class="finish-reason" style="margin-right: 10px; font-style: italic; color: #6b7280;">Finish: stop</span>
+          
+          <span class="timestamp">2026-03-16 20:26:29.440</span>
+        </div>
+
+        <span class="role">assistant</span>
+
+        
+          <div class="reasoning">
+            <span class="reasoning-label">Thinking</span>
+            <div style="white-space: pre-wrap;">I&#39;ve created a comprehensive roadmap file for the SessionLens project. The roadmap includes:
+
+1. Short-term goals (v0.2.0) - Stability, testing, code quality
+2. Medium-term goals (v0.3.0-0.4.0) - New features, multi-provider support
+3. Long-term goals (v0.5.0-0.6.0) - Developer experience, advanced analytics
+4. Future considerations
+5. Provider implementation guide for contributors
+6. Version history table
+
+This provides a clear path forward for the project development.</div>
+          </div>
+        
+
+        <div class="content">
+          <pre>Created `ROADMAP.md` with development phases from v0.2.0 to v0.6.0, covering testing, multi-provider support, CLI enhancements, and advanced analytics.</pre>
+        </div>
+
+        
+
+        <div class="msg-footer">
+          
+             
+               <span class="metric" style="color: #6b7280;">
+                 Tokens: In 27 / Out 160
+                 
+                   (Cached: 24,000)
+                 
+               </span>
+             
+             
+               <span class="metric metric-think">Think: 11.92s</span>
+             
+             
+             
+               <span class="metric metric-tps">TPS: 11.58</span>
+             
+             
+             
+               <span class="metric metric-latency">Latency: 13.811s</span>
+             
+             
+               <span class="metric" style="color: #059669; background: #ecfdf5;">Cost: $0.0053</span>
+             
+          
+
+          
+
+          <span class="metric metric-sigma">Σ 2m 42s</span>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>
